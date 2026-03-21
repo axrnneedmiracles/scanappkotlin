@@ -1,0 +1,750 @@
+[
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\AchievementBadge.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      },
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'description' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 5,
+        "column": 24,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 5,
+        "endColumn": 35,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "description"
+            },
+            "fix": {
+              "range": [
+                170,
+                183
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'description'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { Lock } from 'lucide-react';\n\nexport default function AchievementBadge({ achievement, index = 0 }) {\n  const { icon, label, description, unlocked, xp } = achievement;\n\n  return (\n    <motion.div\n      initial={{ opacity: 0, scale: 0.8 }}\n      animate={{ opacity: 1, scale: 1 }}\n      transition={{ delay: index * 0.05, duration: 0.3 }}\n      className={`achievement-badge cursor-default ${\n        unlocked\n          ? 'bg-surface-card/80 border border-primary/20'\n          : 'bg-surface-dark/60 border border-white/5 opacity-60'\n      }`}\n    >\n      <div className=\"relative\">\n        <div\n          className=\"w-12 h-12 rounded-2xl flex items-center justify-center text-2xl\"\n          style={{\n            background: unlocked\n              ? 'linear-gradient(135deg, rgba(108,59,245,0.3), rgba(255,77,139,0.2))'\n              : 'rgba(255,255,255,0.05)',\n            boxShadow: unlocked ? '0 0 16px rgba(108,59,245,0.3)' : 'none',\n          }}\n        >\n          {unlocked ? icon : <Lock size={18} className=\"text-white/30\" />}\n        </div>\n        {unlocked && (\n          <div className=\"absolute -top-1 -right-1 w-4 h-4 rounded-full bg-accent-green flex items-center justify-center\">\n            <span className=\"text-[8px] font-bold text-surface-dark\">✓</span>\n          </div>\n        )}\n      </div>\n      <span className={`text-xs font-semibold text-center leading-tight ${unlocked ? 'text-white' : 'text-white/30'}`}>\n        {label}\n      </span>\n      {unlocked && (\n        <span className=\"text-[10px] text-primary-300 font-semibold\">+{xp} XP</span>\n      )}\n    </motion.div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\ActivityCard.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { useNavigate } from 'react-router-dom';\nimport { Star, MapPin, Zap } from 'lucide-react';\n\nexport default function ActivityCard({ venue, index = 0 }) {\n  const navigate = useNavigate();\n\n  return (\n    <motion.div\n      initial={{ opacity: 0, x: -60 }}\n      whileInView={{ opacity: 1, x: 0 }}\n      viewport={{ once: true, amount: 0.15 }}\n      transition={{ duration: 0.45, delay: index * 0.07, ease: 'easeOut' }}\n      whileTap={{ scale: 0.97 }}\n      onClick={() => navigate(`/venue/${venue.id}`)}\n      className=\"card cursor-pointer overflow-hidden\"\n      id={`venue-card-${venue.id}`}\n      style={{ willChange: 'transform' }}\n    >\n      {/* Image */}\n      <div className=\"relative h-40 overflow-hidden\">\n        <img\n          src={venue.image}\n          alt={venue.name}\n          className=\"w-full h-full object-cover\"\n          loading=\"lazy\"\n        />\n        <div className=\"absolute inset-0\" style={{ background: 'linear-gradient(to top, rgba(6,13,31,0.85) 0%, transparent 55%)' }} />\n\n        {/* Sport tag */}\n        <div className=\"absolute top-3 left-3\">\n          <span className=\"tag-primary text-xs backdrop-blur-sm\">\n            {venue.sportEmoji} {venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1)}\n          </span>\n        </div>\n\n        {/* Popular badge */}\n        {venue.popular && (\n          <div className=\"absolute top-3 right-3\">\n            <span className=\"tag text-xs backdrop-blur-sm\" style={{ background: 'rgba(255,230,109,0.18)', color: '#FFE66D' }}>\n              🔥 Popular\n            </span>\n          </div>\n        )}\n\n        {/* Price */}\n        <div className=\"absolute bottom-3 right-3\">\n          <span className=\"text-white font-bold text-sm\">₹{venue.price}</span>\n          <span className=\"text-white/60 text-xs ml-1\">/{venue.priceUnit.split(' ')[1] || 'hr'}</span>\n        </div>\n      </div>\n\n      {/* Content */}\n      <div className=\"p-4\">\n        <h3 className=\"font-display font-bold text-white text-base leading-tight mb-1\">{venue.name}</h3>\n\n        <div className=\"flex items-center gap-3 mb-3\">\n          <div className=\"flex items-center gap-1\">\n            <MapPin size={12} className=\"text-white/50\" />\n            <span className=\"text-white/50 text-xs\">{venue.distance}</span>\n          </div>\n          <div className=\"flex items-center gap-1\">\n            <Star size={12} fill=\"#FFE66D\" style={{ color: '#FFE66D' }} />\n            <span className=\"text-white/80 text-xs font-semibold\">{venue.rating}</span>\n            <span className=\"text-white/40 text-xs\">({venue.reviewCount})</span>\n          </div>\n          <div className=\"flex items-center gap-1\">\n            <Zap size={12} style={{ color: '#FF9A66' }} />\n            <span className=\"text-xs\" style={{ color: '#FF9A66' }}>{venue.level}</span>\n          </div>\n        </div>\n\n        {/* Tags */}\n        <div className=\"flex gap-2 flex-wrap\">\n          {venue.tags.slice(0, 3).map(tag => (\n            <span key={tag} className=\"text-xs bg-surface-dark text-white/40 px-2 py-1 rounded-lg border border-white/5\">\n              {tag}\n            </span>\n          ))}\n        </div>\n      </div>\n    </motion.div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\BottomNav.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                61,
+                100
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useLocation, useNavigate } from 'react-router-dom';\nimport { motion } from 'framer-motion';\nimport { Compass, Calendar, Activity, BookOpen, User } from 'lucide-react';\n\nconst NAV_ITEMS = [\n  { path: '/discover', icon: Compass, label: 'Discover', id: 'nav-discover' },\n  { path: '/activities', icon: Calendar, label: 'Activities', id: 'nav-activities' },\n  { path: '/tracker', icon: Activity, label: 'Tracker', id: 'nav-tracker', center: true },\n  { path: '/bookings', icon: BookOpen, label: 'Bookings', id: 'nav-bookings' },\n  { path: '/profile', icon: User, label: 'Profile', id: 'nav-profile' },\n];\n\nexport default function BottomNav() {\n  const location = useLocation();\n  const navigate = useNavigate();\n  const current = location.pathname;\n\n  return (\n    <nav\n      className=\"fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50\"\n      style={{\n        background: 'rgba(6,13,31,0.92)',\n        backdropFilter: 'blur(24px)',\n        borderTop: '1px solid rgba(255,255,255,0.07)',\n        boxShadow: '0 -4px 32px rgba(0,0,0,0.5)',\n      }}\n    >\n      <div className=\"flex items-end justify-around px-2 pt-2\" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>\n        {NAV_ITEMS.map((item) => {\n          const isActive = current === item.path || (item.path !== '/discover' && current.startsWith(item.path));\n          const Icon = item.icon;\n\n          if (item.center) {\n            return (\n              <button\n                key={item.path}\n                id={item.id}\n                onClick={() => navigate(item.path)}\n                className=\"flex flex-col items-center -mt-5 px-2 no-select\"\n              >\n                <motion.div\n                  whileTap={{ scale: 0.88 }}\n                  className=\"relative w-14 h-14 rounded-2xl flex items-center justify-center\"\n                  style={{\n                    background: isActive\n                      ? 'linear-gradient(135deg, #FF6B35, #FF6B9D)'\n                      : 'linear-gradient(135deg, #7a3015, #7a2040)',\n                    boxShadow: isActive\n                      ? '0 0 28px rgba(255,107,53,0.65)'\n                      : '0 0 12px rgba(255,107,53,0.25)',\n                  }}\n                >\n                  <Icon size={22} color=\"white\" strokeWidth={2.5} />\n                </motion.div>\n                <span\n                  className=\"text-[10px] mt-1 font-semibold\"\n                  style={{ color: isActive ? '#FF9A66' : 'rgba(255,255,255,0.5)' }}\n                >\n                  {item.label}\n                </span>\n              </button>\n            );\n          }\n\n          return (\n            <button\n              key={item.path}\n              id={item.id}\n              onClick={() => navigate(item.path)}\n              className=\"bottom-nav-item no-select\"\n            >\n              <motion.div\n                whileTap={{ scale: 0.85 }}\n                className=\"flex flex-col items-center gap-1\"\n              >\n                <div className=\"relative\">\n                  <Icon\n                    size={22}\n                    strokeWidth={isActive ? 2.5 : 1.8}\n                    color={isActive ? '#FF6B35' : 'rgba(255,255,255,0.4)'}\n                  />\n                  {isActive && (\n                    <motion.div\n                      layoutId=\"nav-indicator\"\n                      className=\"absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full\"\n                      style={{ background: '#FF6B35' }}\n                    />\n                  )}\n                </div>\n                <span\n                  className=\"text-[10px] font-semibold transition-colors duration-200\"\n                  style={{ color: isActive ? '#FF6B35' : 'rgba(255,255,255,0.4)' }}\n                >\n                  {item.label}\n                </span>\n              </motion.div>\n            </button>\n          );\n        })}\n      </div>\n    </nav>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\PageHeader.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { useNavigate } from 'react-router-dom';\nimport { ArrowLeft } from 'lucide-react';\n\nexport default function PageHeader({ title, subtitle, onBack, rightElement, showBack = true }) {\n  const navigate = useNavigate();\n\n  return (\n    <div className=\"flex items-center gap-3 px-4 pt-12 pb-4\">\n      {showBack && (\n        <motion.button\n          whileTap={{ scale: 0.9 }}\n          onClick={onBack || (() => navigate(-1))}\n          className=\"w-10 h-10 rounded-2xl bg-surface-card flex items-center justify-center shrink-0\"\n          id=\"page-back-btn\"\n        >\n          <ArrowLeft size={20} className=\"text-white\" />\n        </motion.button>\n      )}\n      <div className=\"flex-1 min-w-0\">\n        <h1 className=\"font-display font-bold text-white text-xl leading-tight truncate\">{title}</h1>\n        {subtitle && <p className=\"text-white/50 text-sm mt-0.5 truncate\">{subtitle}</p>}\n      </div>\n      {rightElement && <div className=\"shrink-0\">{rightElement}</div>}\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\PlayerCard.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { Zap } from 'lucide-react';\n\nexport default function PlayerCard({ player, index = 0 }) {\n  return (\n    <motion.div\n      initial={{ opacity: 0, x: -20 }}\n      animate={{ opacity: 1, x: 0 }}\n      transition={{ delay: index * 0.07 }}\n      className=\"card p-4 flex items-center gap-4\"\n      id={`player-card-${player.id}`}\n    >\n      {/* Avatar */}\n      <div\n        className=\"w-12 h-12 rounded-2xl flex items-center justify-center font-display font-bold text-white text-sm flex-shrink-0\"\n        style={{ background: `${player.color}33`, border: `2px solid ${player.color}40` }}\n      >\n        {player.avatar}\n      </div>\n\n      {/* Info */}\n      <div className=\"flex-1 min-w-0\">\n        <div className=\"flex items-center gap-2\">\n          <h4 className=\"text-white font-semibold text-sm truncate\">{player.name}</h4>\n          <span className=\"text-white/40 text-xs\">•</span>\n          <span className=\"text-white/50 text-xs\">{player.distance}</span>\n        </div>\n        <div className=\"flex items-center gap-2 mt-0.5\">\n          <span className=\"text-xs\">{player.sportEmoji}</span>\n          <span className=\"text-white/60 text-xs\">{player.sport}</span>\n          <span\n            className=\"text-xs px-2 py-0.5 rounded-full font-semibold\"\n            style={{ background: `${player.color}22`, color: player.color }}\n          >\n            {player.level}\n          </span>\n        </div>\n        <div className=\"flex items-center gap-1 mt-1\">\n          <Zap size={10} className=\"text-accent-yellow\" fill=\"#FFD700\" />\n          <span className=\"text-accent-yellow text-xs font-semibold\">{player.xp.toLocaleString()} XP</span>\n        </div>\n      </div>\n\n      {/* Challenge button */}\n      <motion.button\n        whileTap={{ scale: 0.9 }}\n        className=\"btn-secondary text-xs py-2 px-3 shrink-0\"\n        id={`challenge-btn-${player.id}`}\n      >\n        Challenge\n      </motion.button>\n    </motion.div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\components\\XPProgressBar.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { getLevelInfo } from '../data/mockData';\n\nexport default function XPProgressBar({ xp, showDetails = true }) {\n  const info = getLevelInfo(xp);\n  const nextXP = info.nextLvl ? info.nextLvl.minXP : xp;\n  const remaining = nextXP - xp;\n\n  return (\n    <div className=\"space-y-2\">\n      {showDetails && (\n        <div className=\"flex items-end justify-between\">\n          <div>\n            <div className=\"flex items-center gap-2\">\n              <span\n                className=\"level-badge text-xs\"\n                style={{ background: `${info.color}25`, color: info.color }}\n              >\n                {info.name}\n              </span>\n              <span className=\"text-white/60 text-xs\">Lv. {info.level}</span>\n            </div>\n          </div>\n          <div className=\"text-right\">\n            <span className=\"font-display font-bold text-white text-sm\">{xp.toLocaleString()} XP</span>\n            {info.nextLvl && (\n              <p className=\"text-white/40 text-xs\">{remaining.toLocaleString()} to next level</p>\n            )}\n          </div>\n        </div>\n      )}\n\n      <div className=\"xp-bar-track\">\n        <motion.div\n          className=\"xp-bar-fill\"\n          initial={{ width: 0 }}\n          animate={{ width: `${info.progress}%` }}\n          transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}\n        />\n      </div>\n\n      {!showDetails && (\n        <div className=\"flex justify-between text-xs text-white/40\">\n          <span>{xp.toLocaleString()} XP</span>\n          {info.nextLvl && <span>{nextXP.toLocaleString()} XP</span>}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\context\\AppContext.jsx",
+    "messages": [
+      {
+        "ruleId": "no-case-declarations",
+        "severity": 2,
+        "message": "Unexpected lexical declaration in case block.",
+        "line": 62,
+        "column": 7,
+        "nodeType": "VariableDeclaration",
+        "messageId": "unexpected",
+        "endLine": 62,
+        "endColumn": 66,
+        "suggestions": [
+          {
+            "messageId": "addBrackets",
+            "fix": {
+              "range": [
+                1468,
+                1718
+              ],
+              "text": "{ const exists = state.selectedSports.includes(action.sport);\n      return {\n        ...state,\n        selectedSports: exists\n          ? state.selectedSports.filter(s => s !== action.sport)\n          : [...state.selectedSports, action.sport],\n      }; }"
+            },
+            "desc": "Add {} brackets around the case block."
+          }
+        ]
+      },
+      {
+        "ruleId": "react-refresh/only-export-components",
+        "severity": 2,
+        "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+        "line": 89,
+        "column": 17,
+        "nodeType": "Identifier",
+        "messageId": "namedExport",
+        "endLine": 89,
+        "endColumn": 23
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { createContext, useContext, useReducer } from 'react';\nimport { UPCOMING_SESSIONS, PAST_SESSIONS } from '../data/mockData';\n\nconst initialState = {\n  // Onboarding\n  onboardingComplete: false,\n  selectedSports: [],\n  skillLevel: '',\n  location: 'Gurgaon, HR',\n\n  // User\n  user: {\n    name: 'Aryan Kapoor',\n    avatar: 'AK',\n    xp: 1370,\n    sessionsCompleted: 7,\n    sportsPlayed: ['Badminton', 'Gym', 'Yoga'],\n    streak: 4,\n    longestStreak: 9,\n    streakDays: [true, true, true, true, false, false, false],\n  },\n\n  // Bookings\n  bookings: [...UPCOMING_SESSIONS],\n  pastBookings: [...PAST_SESSIONS],\n\n  // Active venue (for detail page)\n  activeVenueId: null,\n};\n\nfunction reducer(state, action) {\n  switch (action.type) {\n    case 'COMPLETE_ONBOARDING':\n      return {\n        ...state,\n        onboardingComplete: true,\n        selectedSports: action.selectedSports,\n        skillLevel: action.skillLevel,\n      };\n\n    case 'ADD_BOOKING':\n      return {\n        ...state,\n        bookings: [action.booking, ...state.bookings],\n        user: {\n          ...state.user,\n          xp: state.user.xp + 150,\n          sessionsCompleted: state.user.sessionsCompleted + 1,\n        },\n      };\n\n    case 'CANCEL_BOOKING':\n      return {\n        ...state,\n        bookings: state.bookings.filter(b => b.id !== action.id),\n      };\n\n    case 'SET_ACTIVE_VENUE':\n      return { ...state, activeVenueId: action.venueId };\n\n    case 'TOGGLE_SPORT_SELECTION':\n      const exists = state.selectedSports.includes(action.sport);\n      return {\n        ...state,\n        selectedSports: exists\n          ? state.selectedSports.filter(s => s !== action.sport)\n          : [...state.selectedSports, action.sport],\n      };\n\n    case 'SET_SKILL_LEVEL':\n      return { ...state, skillLevel: action.level };\n\n    default:\n      return state;\n  }\n}\n\nconst AppContext = createContext(null);\n\nexport function AppProvider({ children }) {\n  const [state, dispatch] = useReducer(reducer, initialState);\n  return (\n    <AppContext.Provider value={{ state, dispatch }}>\n      {children}\n    </AppContext.Provider>\n  );\n}\n\nexport function useApp() {\n  const ctx = useContext(AppContext);\n  if (!ctx) throw new Error('useApp must be used within AppProvider');\n  return ctx;\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Booking.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                43,
+                50
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      },
+      {
+        "ruleId": "react-hooks/purity",
+        "severity": 2,
+        "message": "Error: Cannot call impure function during render\n\n`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).\n\n  70 |   function handleBook() {\n  71 |     const booking = {\n> 72 |       id: `b-${Date.now()}`,\n     |                ^^^^^^^^^^ Cannot call impure function\n  73 |       venueId: venue.id,\n  74 |       venueName: venue.name,\n  75 |       sport: venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1),",
+        "line": 72,
+        "column": 16,
+        "nodeType": null,
+        "endLine": 72,
+        "endColumn": 26
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion, AnimatePresence } from 'framer-motion';\nimport { useParams, useNavigate } from 'react-router-dom';\nimport { VENUES } from '../data/mockData';\nimport { useApp } from '../context/AppContext';\nimport { ChevronLeft, Check, Calendar, Clock, Zap, ExternalLink } from 'lucide-react';\n\nconst DATES = [\n  { label: 'Today', sub: 'Mar 21', val: 'mar21', iso: '2026-03-21' },\n  { label: 'Tomorrow', sub: 'Mar 22', val: 'mar22', iso: '2026-03-22' },\n  { label: 'Sat', sub: 'Mar 23', val: 'mar23', iso: '2026-03-23' },\n  { label: 'Sun', sub: 'Mar 24', val: 'mar24', iso: '2026-03-24' },\n  { label: 'Mon', sub: 'Mar 25', val: 'mar25', iso: '2026-03-25' },\n];\n\n// --- Helper: Build Google Calendar & ICS links ---\nfunction buildCalendarLinks({ venueName, sport, date, time, price }) {\n  const [h, mPart] = time.split(':');\n  const [min, ampm] = mPart.split(' ');\n  let hour = parseInt(h);\n  if (ampm === 'PM' && hour !== 12) hour += 12;\n  if (ampm === 'AM' && hour === 12) hour = 0;\n\n  const startDt = `${date.replace(/-/g, '')}T${String(hour).padStart(2, '0')}${min}00`;\n  const endHour = (hour + 1) % 24;\n  const endDt = `${date.replace(/-/g, '')}T${String(endHour).padStart(2, '0')}${min}00`;\n\n  const title = encodeURIComponent(`${sport} @ ${venueName}`);\n  const details = encodeURIComponent(`Booked via SportsPulse. Amount: ₹${price}`);\n\n  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDt}/${endDt}&details=${details}`;\n\n  const icsContent = [\n    'BEGIN:VCALENDAR',\n    'VERSION:2.0',\n    'BEGIN:VEVENT',\n    `DTSTART:${startDt}`,\n    `DTEND:${endDt}`,\n    `SUMMARY:${sport} @ ${venueName}`,\n    `DESCRIPTION:Booked via SportsPulse. Amount: ₹${price}`,\n    'END:VEVENT',\n    'END:VCALENDAR',\n  ].join('\\n');\n\n  return { gcalUrl, icsContent };\n}\n\nfunction downloadICS(icsContent, filename) {\n  const blob = new Blob([icsContent], { type: 'text/calendar' });\n  const url = URL.createObjectURL(blob);\n  const a = document.createElement('a');\n  a.href = url;\n  a.download = filename;\n  a.click();\n  URL.revokeObjectURL(url);\n}\n\nexport default function Booking() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  const { dispatch } = useApp();\n  const venue = VENUES.find(v => v.id === id) || VENUES[0];\n\n  const [selectedDate, setSelectedDate] = useState('mar22');\n  const [selectedSlot, setSelectedSlot] = useState(null);\n  const [step, setStep] = useState('select');\n\n  function handleConfirm() { setStep('confirm'); }\n\n  function handleBook() {\n    const booking = {\n      id: `b-${Date.now()}`,\n      venueId: venue.id,\n      venueName: venue.name,\n      sport: venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1),\n      sportEmoji: venue.sportEmoji,\n      date: DATES.find(d => d.val === selectedDate)?.sub || 'Mar 22',\n      time: selectedSlot,\n      duration: '1 hour',\n      price: venue.price,\n      status: 'confirmed',\n      players: 1,\n      maxPlayers: 4,\n    };\n    dispatch({ type: 'ADD_BOOKING', booking });\n    setStep('success');\n  }\n\n  const dateInfo = DATES.find(d => d.val === selectedDate) || DATES[1];\n\n  if (step === 'success') {\n    const { gcalUrl, icsContent } = buildCalendarLinks({\n      venueName: venue.name,\n      sport: venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1),\n      date: dateInfo.iso,\n      time: selectedSlot || '9:00 AM',\n      price: venue.price,\n    });\n\n    return (\n      <div className=\"min-h-screen flex flex-col items-center justify-center px-6 text-center\" style={{ background: '#060D1F' }}>\n        <div className=\"orb w-64 h-64 opacity-20\" style={{ background: '#FF6B35', top: '-5rem', right: '-5rem' }} />\n        <div className=\"orb w-48 h-48 opacity-10\" style={{ background: '#4ECDC4', bottom: '5rem', left: '-3rem' }} />\n\n        <div className=\"relative z-10 space-y-5 w-full\">\n          <motion.div\n            initial={{ scale: 0 }}\n            animate={{ scale: 1 }}\n            transition={{ type: 'spring', stiffness: 200 }}\n            className=\"w-24 h-24 rounded-full mx-auto flex items-center justify-center shadow-glow-green\"\n            style={{ background: 'linear-gradient(135deg, #00E87A, #4ECDC4)' }}\n          >\n            <Check size={44} className=\"text-white\" strokeWidth={3} />\n          </motion.div>\n\n          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>\n            <h1 className=\"font-display font-black text-3xl text-white mb-1\">Booking Confirmed!</h1>\n            <p className=\"text-white/50\">Your session is locked in 🔒</p>\n          </motion.div>\n\n          <motion.div\n            initial={{ opacity: 0, y: 20 }}\n            animate={{ opacity: 1, y: 0 }}\n            transition={{ delay: 0.5 }}\n            className=\"card-glass p-5 text-left space-y-3 w-full\"\n          >\n            <div className=\"text-center mb-3\">\n              <span className=\"text-4xl\">{venue.sportEmoji}</span>\n              <h2 className=\"font-display font-bold text-white text-lg mt-2\">{venue.name}</h2>\n            </div>\n            {[\n              { label: 'Date', value: dateInfo.sub },\n              { label: 'Time', value: selectedSlot },\n              { label: 'Duration', value: '1 hour' },\n              { label: 'Amount Paid', value: `₹${venue.price}`, highlight: true },\n            ].map(row => (\n              <div key={row.label} className=\"flex justify-between items-center py-0.5 border-b border-white/5 last:border-0\">\n                <span className=\"text-white/50 text-sm\">{row.label}</span>\n                <span className={`text-sm font-bold ${row.highlight ? '' : 'text-white'}`}\n                  style={row.highlight ? { color: '#00E87A' } : {}}>\n                  {row.value}\n                </span>\n              </div>\n            ))}\n            <div className=\"flex items-center gap-2 justify-center pt-2 border-t border-white/5\">\n              <Zap size={14} style={{ color: '#FFE66D' }} fill=\"#FFE66D\" />\n              <span className=\"font-semibold text-sm\" style={{ color: '#FFE66D' }}>+150 XP earned!</span>\n            </div>\n          </motion.div>\n\n          {/* ✅ ADD TO CALENDAR options */}\n          <motion.div\n            initial={{ opacity: 0, y: 16 }}\n            animate={{ opacity: 1, y: 0 }}\n            transition={{ delay: 0.7 }}\n            className=\"w-full space-y-2\"\n          >\n            <p className=\"text-white/40 text-xs uppercase tracking-wider font-semibold mb-2\">Add to Calendar</p>\n            <motion.a\n              href={gcalUrl}\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n              whileTap={{ scale: 0.96 }}\n              className=\"btn-calendar flex items-center justify-center gap-2\"\n              id=\"add-google-calendar-btn\"\n            >\n              <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\">\n                <rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" fill=\"#4285F4\" />\n                <rect x=\"8\" y=\"2\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#4285F4\" />\n                <rect x=\"14\" y=\"2\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#4285F4\" />\n                <rect x=\"3\" y=\"9\" width=\"18\" height=\"2\" fill=\"white\" fillOpacity=\"0.5\" />\n                <text x=\"12\" y=\"18\" textAnchor=\"middle\" fontSize=\"8\" fill=\"white\" fontWeight=\"bold\">\n                  {new Date(dateInfo.iso).getDate()}\n                </text>\n              </svg>\n              Open in Google Calendar\n              <ExternalLink size={14} />\n            </motion.a>\n\n            <motion.button\n              whileTap={{ scale: 0.96 }}\n              onClick={() => downloadICS(icsContent, `sportspulse-${venue.sport}.ics`)}\n              className=\"btn-calendar\"\n              id=\"download-ics-btn\"\n            >\n              <Calendar size={15} />\n              Download .ics (Apple / Outlook)\n            </motion.button>\n          </motion.div>\n\n          <motion.div\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            transition={{ delay: 0.9 }}\n            className=\"flex flex-col gap-3 pt-2\"\n          >\n            <button className=\"btn-primary w-full\" onClick={() => navigate('/activities')} id=\"view-bookings-btn\">\n              View My Activities\n            </button>\n            <button className=\"btn-ghost w-full\" onClick={() => navigate('/discover')}>\n              Back to Discover\n            </button>\n          </motion.div>\n        </div>\n      </div>\n    );\n  }\n\n  return (\n    <div className=\"min-h-screen pb-28\" style={{ background: '#060D1F' }}>\n      {/* Header */}\n      <div className=\"px-4 pt-12 pb-4 flex items-center gap-3\">\n        <motion.button whileTap={{ scale: 0.9 }} onClick={() => step === 'confirm' ? setStep('select') : navigate(-1)}\n          className=\"w-10 h-10 rounded-2xl bg-surface-card flex items-center justify-center\"\n          id=\"booking-back-btn\">\n          <ChevronLeft size={20} className=\"text-white\" />\n        </motion.button>\n        <div>\n          <h1 className=\"font-display font-bold text-white text-xl\">Book Session</h1>\n          <p className=\"text-white/50 text-xs\">{venue.name}</p>\n        </div>\n      </div>\n\n      <div className=\"px-4 space-y-6\">\n        {/* Venue summary */}\n        <div className=\"card p-4 flex items-center gap-4\">\n          <img src={venue.image} alt={venue.name} className=\"w-16 h-16 rounded-2xl object-cover\" />\n          <div className=\"flex-1\">\n            <div className=\"tag-primary mb-1 w-fit\">{venue.sportEmoji} {venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1)}</div>\n            <h3 className=\"text-white font-bold text-sm leading-tight\">{venue.name}</h3>\n            <p className=\"text-white/50 text-xs mt-0.5\">{venue.address}</p>\n          </div>\n          <div className=\"text-right\">\n            <div className=\"text-white font-black text-lg\">₹{venue.price}</div>\n            <div className=\"text-white/50 text-xs\">per hr</div>\n          </div>\n        </div>\n\n        {step === 'select' && (\n          <>\n            {/* Date picker */}\n            <div>\n              <h2 className=\"section-title mb-3 flex items-center gap-2\">\n                <Calendar size={18} style={{ color: '#FF9A66' }} /> Select Date\n              </h2>\n              <div className=\"scroll-row\">\n                {DATES.map(d => (\n                  <button\n                    key={d.val}\n                    onClick={() => setSelectedDate(d.val)}\n                    className=\"shrink-0 flex flex-col items-center gap-1 px-4 py-3 rounded-2xl border-2 transition-all\"\n                    style={{\n                      borderColor: selectedDate === d.val ? '#FF6B35' : 'rgba(255,255,255,0.08)',\n                      background: selectedDate === d.val ? 'rgba(255,107,53,0.15)' : 'rgba(22,36,64,0.6)',\n                    }}\n                    id={`date-btn-${d.val}`}\n                  >\n                    <span className=\"text-white/60 text-xs\">{d.label}</span>\n                    <span className=\"font-bold text-sm\" style={{ color: selectedDate === d.val ? '#FF9A66' : 'white' }}>\n                      {d.sub}\n                    </span>\n                  </button>\n                ))}\n              </div>\n            </div>\n\n            {/* Slot picker */}\n            <div>\n              <h2 className=\"section-title mb-3 flex items-center gap-2\">\n                <Clock size={18} style={{ color: '#FF9A66' }} /> Select Time Slot\n              </h2>\n              <div className=\"grid grid-cols-3 gap-2\">\n                {venue.slots.map(slot => (\n                  <button\n                    key={slot.time}\n                    disabled={!slot.available}\n                    onClick={() => setSelectedSlot(slot.available ? slot.time : selectedSlot)}\n                    className=\"py-3 px-2 rounded-2xl text-xs font-semibold transition-all border-2 text-center\"\n                    style={{\n                      borderColor: selectedSlot === slot.time ? '#FF6B35' : slot.available ? 'rgba(255,255,255,0.08)' : 'transparent',\n                      background: selectedSlot === slot.time ? 'rgba(255,107,53,0.2)' : slot.available ? 'rgba(22,36,64,0.8)' : 'rgba(6,13,31,0.4)',\n                      color: selectedSlot === slot.time ? '#FF9A66' : slot.available ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.2)',\n                      cursor: slot.available ? 'pointer' : 'not-allowed',\n                    }}\n                    id={`timeslot-${slot.time.replace(/[: ]/g, '-')}`}\n                  >\n                    {slot.available ? slot.time : <span className=\"line-through\">{slot.time}</span>}\n                  </button>\n                ))}\n              </div>\n            </div>\n          </>\n        )}\n\n        {step === 'confirm' && (\n          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className=\"space-y-4\">\n            <h2 className=\"section-title\">Confirm Booking</h2>\n            <div className=\"card p-5 space-y-3\">\n              {[\n                { label: 'Date', value: dateInfo.sub },\n                { label: 'Time', value: selectedSlot },\n                { label: 'Duration', value: '1 hour' },\n                { label: 'Sport', value: `${venue.sportEmoji} ${venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1)}` },\n              ].map(row => (\n                <div key={row.label} className=\"flex justify-between items-center py-1 border-b border-white/5 last:border-0\">\n                  <span className=\"text-white/50 text-sm\">{row.label}</span>\n                  <span className=\"text-white font-semibold text-sm\">{row.value}</span>\n                </div>\n              ))}\n              <div className=\"flex justify-between items-center pt-2\">\n                <span className=\"text-white font-bold\">Total</span>\n                <span className=\"font-display font-black text-2xl text-white\">₹{venue.price}</span>\n              </div>\n            </div>\n            <div className=\"card-glass p-4 flex items-center gap-3\">\n              <Zap size={18} fill=\"#FFE66D\" style={{ color: '#FFE66D' }} />\n              <div>\n                <p className=\"text-white text-sm font-semibold\">You'll earn +150 XP</p>\n                <p className=\"text-white/50 text-xs\">For completing this booking</p>\n              </div>\n            </div>\n          </motion.div>\n        )}\n      </div>\n\n      {/* Bottom CTA */}\n      <div className=\"fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 py-4 z-40\"\n        style={{ background: 'linear-gradient(to top, rgba(6,13,31,0.98) 70%, transparent)' }}>\n        {step === 'select' ? (\n          <motion.button\n            whileTap={{ scale: 0.97 }}\n            disabled={!selectedSlot}\n            onClick={handleConfirm}\n            className=\"btn-primary w-full disabled:opacity-40\"\n            id=\"continue-booking-btn\"\n          >\n            Continue — {selectedSlot || 'Select a slot'}\n          </motion.button>\n        ) : (\n          <div className=\"flex gap-3\">\n            <button onClick={() => setStep('select')} className=\"btn-secondary flex-1\">Edit</button>\n            <motion.button whileTap={{ scale: 0.97 }} onClick={handleBook} className=\"btn-primary flex-1\" id=\"confirm-booking-btn\">\n              Confirm & Pay\n            </motion.button>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Bookings.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { useApp } from '../context/AppContext';\nimport { Calendar, Clock, X, RotateCcw } from 'lucide-react';\nimport { useNavigate } from 'react-router-dom';\n\nconst statusConfig = {\n  confirmed: { bg: 'rgba(34,216,154,0.15)', color: '#22D89A', label: '✓ Confirmed' },\n  pending: { bg: 'rgba(255,215,0,0.15)', color: '#FFD700', label: '⏳ Pending' },\n  cancelled: { bg: 'rgba(255,77,139,0.15)', color: '#FF4D8B', label: '✗ Cancelled' },\n};\n\nexport default function Bookings() {\n  const { state, dispatch } = useApp();\n  const navigate = useNavigate();\n\n  const allBookings = [\n    ...state.bookings.map(b => ({ ...b, past: false })),\n    ...state.pastBookings.map(b => ({ ...b, past: true, status: 'confirmed' })),\n  ];\n\n  return (\n    <div className=\"page-container pb-24\">\n      <div className=\"px-4 pt-12 pb-6\">\n        <h1 className=\"font-display font-black text-2xl text-white\">Bookings</h1>\n        <p className=\"text-white/50 text-sm mt-1\">{allBookings.length} total bookings</p>\n      </div>\n\n      {allBookings.length === 0 ? (\n        <div className=\"text-center py-20 px-8\">\n          <div className=\"text-6xl mb-4\">📅</div>\n          <h3 className=\"text-white font-bold text-lg\">No bookings yet</h3>\n          <p className=\"text-white/50 text-sm mt-2\">Explore venues and book your first session!</p>\n          <motion.button\n            whileTap={{ scale: 0.97 }}\n            onClick={() => navigate('/discover')}\n            className=\"btn-primary mt-6 mx-auto\"\n            id=\"go-discover-btn\"\n          >\n            Explore Venues\n          </motion.button>\n        </div>\n      ) : (\n        <div className=\"px-4 space-y-3\">\n          {allBookings.map((booking, i) => {\n            const st = statusConfig[booking.status] || statusConfig.confirmed;\n            return (\n              <motion.div\n                key={booking.id}\n                initial={{ opacity: 0, y: 16 }}\n                animate={{ opacity: 1, y: 0 }}\n                transition={{ delay: i * 0.06 }}\n                className=\"card p-4\"\n                id={`booking-card-${booking.id}`}\n              >\n                <div className=\"flex items-start justify-between mb-3\">\n                  <div className=\"flex items-center gap-3\">\n                    <div className=\"w-11 h-11 rounded-2xl bg-surface-dark flex items-center justify-center text-xl\">\n                      {booking.sportEmoji}\n                    </div>\n                    <div>\n                      <h3 className=\"text-white font-bold text-sm leading-tight\">{booking.venueName}</h3>\n                      <p className=\"text-white/50 text-xs\">{booking.sport}</p>\n                    </div>\n                  </div>\n                  <span className=\"text-xs font-semibold px-2 py-1 rounded-lg shrink-0\"\n                    style={{ background: st.bg, color: st.color }}>\n                    {st.label}\n                  </span>\n                </div>\n\n                <div className=\"flex gap-4 mb-3\">\n                  <div className=\"flex items-center gap-1.5\">\n                    <Calendar size={12} className=\"text-white/40\" />\n                    <span className=\"text-white/60 text-xs\">{booking.date}</span>\n                  </div>\n                  <div className=\"flex items-center gap-1.5\">\n                    <Clock size={12} className=\"text-white/40\" />\n                    <span className=\"text-white/60 text-xs\">{booking.time}</span>\n                  </div>\n                </div>\n\n                <div className=\"flex items-center justify-between border-t border-white/5 pt-3\">\n                  <span className=\"text-white font-bold\">₹{booking.price}</span>\n                  <div className=\"flex gap-2\">\n                    <motion.button\n                      whileTap={{ scale: 0.9 }}\n                      onClick={() => navigate(`/booking/${booking.venueId}`)}\n                      className=\"btn-secondary text-xs py-2 px-3\"\n                      id={`rebook-quick-${booking.id}`}\n                    >\n                      <RotateCcw size={12} />\n                      Rebook\n                    </motion.button>\n                    {!booking.past && (\n                      <motion.button\n                        whileTap={{ scale: 0.9 }}\n                        onClick={() => dispatch({ type: 'CANCEL_BOOKING', id: booking.id })}\n                        className=\"w-9 h-9 rounded-xl bg-accent-pink/10 flex items-center justify-center\"\n                        id={`cancel-quick-${booking.id}`}\n                      >\n                        <X size={14} className=\"text-accent-pink\" />\n                      </motion.button>\n                    )}\n                  </div>\n                </div>\n              </motion.div>\n            );\n          })}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Community.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                34,
+                73
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion } from 'framer-motion';\nimport { COMMUNITY_PLAYERS, COMMUNITY_EVENTS } from '../data/mockData';\nimport PlayerCard from '../components/PlayerCard';\nimport { Users, Calendar, Plus, MapPin, Clock, Search } from 'lucide-react';\n\nconst TABS = ['Players', 'Events'];\n\nexport default function Community() {\n  const [tab, setTab] = useState('Players');\n  const [searchQ, setSearchQ] = useState('');\n\n  const filteredPlayers = COMMUNITY_PLAYERS.filter(p =>\n    !searchQ || p.name.toLowerCase().includes(searchQ.toLowerCase()) || p.sport.toLowerCase().includes(searchQ.toLowerCase())\n  );\n\n  return (\n    <div className=\"page-container pb-24\">\n      {/* Header */}\n      <div className=\"px-4 pt-12 pb-4\">\n        <div className=\"flex items-center justify-between mb-2\">\n          <div>\n            <h1 className=\"font-display font-black text-2xl text-white\">Community</h1>\n            <p className=\"text-white/50 text-sm mt-0.5\">📍 Within 5km of Gurgaon</p>\n          </div>\n          <motion.button\n            whileTap={{ scale: 0.9 }}\n            className=\"flex items-center gap-2 bg-gradient-primary text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-glow\"\n            id=\"create-event-btn\"\n          >\n            <Plus size={16} /> Create\n          </motion.button>\n        </div>\n\n        {/* Search */}\n        <div className=\"relative mt-3\">\n          <Search size={16} className=\"absolute left-4 top-1/2 -translate-y-1/2 text-white/40\" />\n          <input\n            id=\"community-search\"\n            type=\"text\"\n            placeholder=\"Search players or sports...\"\n            value={searchQ}\n            onChange={e => setSearchQ(e.target.value)}\n            className=\"input-field pl-10\"\n          />\n        </div>\n\n        {/* Tabs */}\n        <div className=\"flex bg-surface-card rounded-2xl p-1 mt-3\">\n          {TABS.map(t => (\n            <button\n              key={t}\n              onClick={() => setTab(t)}\n              className=\"flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2\"\n              style={{\n                background: tab === t ? 'linear-gradient(135deg, #6C3BF5, #FF4D8B)' : 'transparent',\n                color: tab === t ? 'white' : 'rgba(255,255,255,0.4)',\n              }}\n              id={`community-tab-${t}`}\n            >\n              {t === 'Players' ? <Users size={16} /> : <Calendar size={16} />}\n              {t}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"px-4 space-y-3\">\n        {tab === 'Players' && (\n          <>\n            {/* Find players callout */}\n            <motion.div\n              initial={{ opacity: 0, y: 12 }}\n              animate={{ opacity: 1, y: 0 }}\n              className=\"relative overflow-hidden rounded-3xl p-4\"\n              style={{ background: 'linear-gradient(135deg, rgba(108,59,245,0.2), rgba(255,77,139,0.1))', border: '1px solid rgba(108,59,245,0.2)' }}\n            >\n              <div className=\"flex items-center gap-3\">\n                <div className=\"w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center text-xl\">🎯</div>\n                <div>\n                  <p className=\"text-white font-semibold text-sm\">Find Players at Your Level</p>\n                  <p className=\"text-white/50 text-xs\">Match with Intermediate players nearby</p>\n                </div>\n              </div>\n            </motion.div>\n\n            {filteredPlayers.length === 0 ? (\n              <div className=\"text-center py-12\">\n                <div className=\"text-4xl mb-3\">👥</div>\n                <p className=\"text-white font-semibold\">No players found</p>\n              </div>\n            ) : (\n              filteredPlayers.map((player, i) => (\n                <PlayerCard key={player.id} player={player} index={i} />\n              ))\n            )}\n          </>\n        )}\n\n        {tab === 'Events' && (\n          <>\n            {COMMUNITY_EVENTS.map((event, i) => (\n              <motion.div\n                key={event.id}\n                initial={{ opacity: 0, y: 16 }}\n                animate={{ opacity: 1, y: 0 }}\n                transition={{ delay: i * 0.07 }}\n                className=\"card p-5\"\n                id={`event-card-${event.id}`}\n              >\n                <div className=\"flex items-start justify-between mb-3\">\n                  <div className=\"flex items-center gap-3\">\n                    <div className=\"w-12 h-12 rounded-2xl bg-surface-dark flex items-center justify-center text-2xl\">\n                      {event.sportEmoji}\n                    </div>\n                    <div>\n                      <h3 className=\"text-white font-bold text-sm leading-tight\">{event.title}</h3>\n                      <p className=\"text-white/50 text-xs mt-0.5\">By {event.organizer}</p>\n                    </div>\n                  </div>\n                  <span className=\"tag-primary text-xs\">\n                    {event.skillLevel}\n                  </span>\n                </div>\n\n                <div className=\"grid grid-cols-2 gap-2 mb-4\">\n                  <div className=\"flex items-center gap-1.5\">\n                    <Calendar size={12} className=\"text-white/40\" />\n                    <span className=\"text-white/60 text-xs\">{event.date}</span>\n                  </div>\n                  <div className=\"flex items-center gap-1.5\">\n                    <Clock size={12} className=\"text-white/40\" />\n                    <span className=\"text-white/60 text-xs\">{event.time}</span>\n                  </div>\n                  <div className=\"flex items-center gap-1.5 col-span-2\">\n                    <MapPin size={12} className=\"text-white/40\" />\n                    <span className=\"text-white/60 text-xs\">{event.venue}</span>\n                  </div>\n                </div>\n\n                {/* Players joined */}\n                <div className=\"flex items-center justify-between\">\n                  <div className=\"flex items-center gap-2\">\n                    <div className=\"flex -space-x-2\">\n                      {[...Array(Math.min(event.players, 4))].map((_, j) => (\n                        <div key={j} className=\"w-7 h-7 rounded-full bg-gradient-primary border-2 border-surface-dark flex items-center justify-center text-xs text-white font-bold\">\n                          {j + 1}\n                        </div>\n                      ))}\n                    </div>\n                    <span className=\"text-white/60 text-xs\">{event.players}/{event.maxPlayers} joined</span>\n                  </div>\n                  <motion.button\n                    whileTap={{ scale: 0.9 }}\n                    className=\"btn-primary text-xs py-2.5 px-4\"\n                    id={`join-event-btn-${event.id}`}\n                  >\n                    Join Event\n                  </motion.button>\n                </div>\n\n                {/* Capacity bar */}\n                <div className=\"mt-3 xp-bar-track h-1.5\">\n                  <div\n                    className=\"h-full rounded-full bg-accent-green\"\n                    style={{ width: `${(event.players / event.maxPlayers) * 100}%` }}\n                  />\n                </div>\n              </motion.div>\n            ))}\n          </>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Discover.jsx",
+    "messages": [
+      {
+        "ruleId": null,
+        "nodeType": null,
+        "fatal": true,
+        "severity": 2,
+        "message": "Parsing error: Unexpected token t",
+        "line": 15,
+        "column": 61
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 1,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState, useMemo } from 'react';\nimport { motion, AnimatePresence } from 'framer-motion';\nimport { Search, Bell, MapPin, SlidersHorizontal, X, Check } from 'lucide-react';\nimport { VENUES, SPORTS } from '../data/mockData';\nimport ActivityCard from '../components/ActivityCard';\nimport { useNavigate } from 'react-router-dom';\n\nconst PRICE_FILTERS = ['All', 'Under ₹300', '₹300–₹600', '₹600+'];\nconst LEVEL_FILTERS = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];\n\nconst NOTIFICATIONS = [\n  { id: 'n1', icon: '⚡', title: 'Session Tomorrow!', body: 'Badminton at Arena Sports Complex — 7:00 AM', time: '2h ago', unread: true },\n  { id: 'n2', icon: '🏆', title: 'Achievement Unlocked', body: 'You earned the \"Speed Demon\" badge (+250 XP)', time: '5h ago', unread: true },\n  { id: 'n3', icon: '👥', title: 'Player Nearby', body: 'Rahul S. is looking for a doubles partner — Badminton', time: '1d ago', unread: false },\n  { id: 'n4', icon: '🔥', title: 'Streak Alert', body: 'Don't break your 4-day streak! Book a session today.', time: '1d ago', unread: false },\n  { id: 'n5', icon: '🎯', title: 'New Venue Nearby', body: 'AquaSports Swimming Club just opened 4km away', time: '2d ago', unread: false },\n];\n\nfunction NotificationsPanel({ onClose }) {\n  const [read, setRead] = useState([]);\n\n  function markRead(id) {\n    setRead(r => r.includes(id) ? r : [...r, id]);\n  }\n\n  return (\n    <motion.div\n      initial={{ opacity: 0 }}\n      animate={{ opacity: 1 }}\n      exit={{ opacity: 0 }}\n      className=\"fixed inset-0 z-50 flex items-end justify-center\"\n      style={{ background: 'rgba(6,13,31,0.85)', backdropFilter: 'blur(8px)' }}\n      onClick={e => e.target === e.currentTarget && onClose()}\n    >\n      <motion.div\n        initial={{ y: 500 }}\n        animate={{ y: 0 }}\n        exit={{ y: 500 }}\n        transition={{ type: 'spring', stiffness: 300, damping: 30 }}\n        className=\"w-full max-w-[430px] rounded-t-3xl overflow-hidden\"\n        style={{ background: '#10172A', borderTop: '1px solid rgba(255,255,255,0.08)', maxHeight: '80vh' }}\n      >\n        {/* Handle */}\n        <div className=\"flex justify-center pt-3\"><div className=\"w-10 h-1 rounded-full bg-white/20\" /></div>\n\n        {/* Header */}\n        <div className=\"flex items-center justify-between px-5 py-4 border-b border-white/6\">\n          <div className=\"flex items-center gap-2\">\n            <h2 className=\"font-display font-bold text-white text-lg\">Notifications</h2>\n            {NOTIFICATIONS.filter(n => !read.includes(n.id) && n.unread).length > 0 && (\n              <span className=\"w-5 h-5 rounded-full text-xs font-bold text-white flex items-center justify-center\"\n                style={{ background: '#FF6B35' }}>\n                {NOTIFICATIONS.filter(n => !read.includes(n.id) && n.unread).length}\n              </span>\n            )}\n          </div>\n          <div className=\"flex items-center gap-2\">\n            <button onClick={() => setRead(NOTIFICATIONS.map(n => n.id))} className=\"text-xs font-semibold\" style={{ color: '#FF9A66' }}>\n              Mark all read\n            </button>\n            <motion.button whileTap={{ scale: 0.9 }} onClick={onClose}\n              className=\"w-8 h-8 rounded-xl bg-surface-card flex items-center justify-center\"\n              id=\"close-notifications-btn\">\n              <X size={16} className=\"text-white\" />\n            </motion.button>\n          </div>\n        </div>\n\n        {/* List */}\n        <div className=\"overflow-y-auto pb-8\">\n          {NOTIFICATIONS.map((n, i) => {\n            const isUnread = n.unread && !read.includes(n.id);\n            return (\n              <motion.div\n                key={n.id}\n                initial={{ opacity: 0, x: -20 }}\n                animate={{ opacity: 1, x: 0 }}\n                transition={{ delay: i * 0.06 }}\n                onClick={() => markRead(n.id)}\n                className=\"flex items-start gap-4 px-5 py-4 cursor-pointer transition-colors active:bg-surface-card/50\"\n                style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: isUnread ? 'rgba(255,107,53,0.04)' : 'transparent' }}\n                id={`notification-${n.id}`}\n              >\n                <div className=\"w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0\"\n                  style={{ background: 'rgba(255,107,53,0.12)' }}>\n                  {n.icon}\n                </div>\n                <div className=\"flex-1 min-w-0\">\n                  <div className=\"flex items-center gap-2\">\n                    <p className=\"text-white text-sm font-semibold truncate\">{n.title}</p>\n                    {isUnread && (\n                      <div className=\"w-2 h-2 rounded-full shrink-0\" style={{ background: '#FF6B35' }} />\n                    )}\n                  </div>\n                  <p className=\"text-white/50 text-xs mt-0.5 leading-relaxed\">{n.body}</p>\n                  <p className=\"text-white/30 text-xs mt-1\">{n.time}</p>\n                </div>\n                {!isUnread && <Check size={14} className=\"text-white/20 shrink-0 mt-1\" />}\n              </motion.div>\n            );\n          })}\n        </div>\n      </motion.div>\n    </motion.div>\n  );\n}\n\nexport default function Discover() {\n  const [query, setQuery] = useState('');\n  const [selectedSport, setSelectedSport] = useState('all');\n  const [selectedPrice, setSelectedPrice] = useState('All');\n  const [selectedLevel, setSelectedLevel] = useState('All Levels');\n  const [showFilters, setShowFilters] = useState(false);\n  const [showNotifications, setShowNotifications] = useState(false);\n  const navigate = useNavigate();\n\n  const unreadCount = NOTIFICATIONS.filter(n => n.unread).length;\n\n  const filtered = useMemo(() => {\n    return VENUES.filter(v => {\n      const matchQuery = query === '' || v.name.toLowerCase().includes(query.toLowerCase()) || v.sport.includes(query.toLowerCase());\n      const matchSport = selectedSport === 'all' || v.sport === selectedSport;\n      const matchLevel = selectedLevel === 'All Levels' || v.level === selectedLevel || v.level === 'All Levels';\n      let matchPrice = true;\n      if (selectedPrice === 'Under ₹300') matchPrice = v.price < 300;\n      else if (selectedPrice === '₹300–₹600') matchPrice = v.price >= 300 && v.price <= 600;\n      else if (selectedPrice === '₹600+') matchPrice = v.price > 600;\n      return matchQuery && matchSport && matchLevel && matchPrice;\n    });\n  }, [query, selectedSport, selectedPrice, selectedLevel]);\n\n  return (\n    <div className=\"page-container pb-24\">\n      <AnimatePresence>\n        {showNotifications && <NotificationsPanel onClose={() => setShowNotifications(false)} />}\n      </AnimatePresence>\n\n      {/* Header */}\n      <div className=\"px-4 pt-12 pb-4\">\n        <div className=\"flex items-center justify-between mb-4\">\n          <div>\n            <div className=\"flex items-center gap-1.5\">\n              <MapPin size={13} className=\"text-white/40\" />\n              <p className=\"text-white/50 text-sm\">Gurgaon, HR</p>\n            </div>\n            <h1 className=\"font-display font-black text-2xl text-white\">Discover</h1>\n          </div>\n          <motion.button\n            whileTap={{ scale: 0.9 }}\n            onClick={() => setShowNotifications(true)}\n            className=\"w-10 h-10 rounded-2xl bg-surface-card flex items-center justify-center relative border border-white/8\"\n            id=\"notification-btn\"\n          >\n            <Bell size={20} className=\"text-white\" />\n            {unreadCount > 0 && (\n              <span className=\"absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs font-bold text-white flex items-center justify-center\"\n                style={{ background: '#FF6B35' }}>\n                {unreadCount}\n              </span>\n            )}\n          </motion.button>\n        </div>\n\n        {/* Search + Filter */}\n        <div className=\"flex gap-3\">\n          <div className=\"flex-1 relative\">\n            <Search size={16} className=\"absolute left-4 top-1/2 -translate-y-1/2 text-white/40\" />\n            <input\n              id=\"discover-search\"\n              type=\"text\"\n              placeholder=\"Search sports, venues...\"\n              value={query}\n              onChange={e => setQuery(e.target.value)}\n              className=\"input-field pl-10\"\n            />\n          </div>\n          <motion.button\n            whileTap={{ scale: 0.9 }}\n            onClick={() => setShowFilters(!showFilters)}\n            className=\"w-12 h-12 rounded-2xl bg-surface-card flex items-center justify-center border border-white/8 relative shrink-0\"\n            id=\"filter-toggle-btn\"\n          >\n            <SlidersHorizontal size={18} style={{ color: showFilters ? '#FF9A66' : 'white' }} />\n            {(selectedSport !== 'all' || selectedPrice !== 'All' || selectedLevel !== 'All Levels') && (\n              <span className=\"absolute top-2 right-2 w-2 h-2 rounded-full\" style={{ background: '#FF6B35' }} />\n            )}\n          </motion.button>\n        </div>\n\n        {/* Sport chips */}\n        <div className=\"scroll-row mt-3\">\n          <button\n            onClick={() => setSelectedSport('all')}\n            className=\"shrink-0 tag transition-all py-2 px-4\"\n            style={{\n              background: selectedSport === 'all' ? '#FF6B35' : 'rgba(22,36,64,0.8)',\n              color: selectedSport === 'all' ? 'white' : 'rgba(255,255,255,0.5)',\n            }}\n            id=\"sport-filter-all\"\n          >\n            All Sports\n          </button>\n          {SPORTS.map(s => (\n            <button\n              key={s.id}\n              onClick={() => setSelectedSport(selectedSport === s.id ? 'all' : s.id)}\n              className=\"shrink-0 tag transition-all py-2 px-4\"\n              style={{\n                background: selectedSport === s.id ? 'rgba(255,107,53,0.22)' : 'rgba(22,36,64,0.8)',\n                color: selectedSport === s.id ? '#FF9A66' : 'rgba(255,255,255,0.5)',\n                border: selectedSport === s.id ? '1px solid rgba(255,107,53,0.4)' : '1px solid transparent',\n              }}\n              id={`sport-filter-${s.id}`}\n            >\n              {s.emoji} {s.label}\n            </button>\n          ))}\n        </div>\n\n        {/* Advanced filters */}\n        <AnimatePresence>\n          {showFilters && (\n            <motion.div\n              initial={{ opacity: 0, height: 0 }}\n              animate={{ opacity: 1, height: 'auto' }}\n              exit={{ opacity: 0, height: 0 }}\n              className=\"mt-3 card p-4 space-y-3 overflow-hidden\"\n            >\n              <div>\n                <p className=\"text-white/50 text-xs font-semibold mb-2 uppercase tracking-wider\">Price Range</p>\n                <div className=\"flex gap-2 flex-wrap\">\n                  {PRICE_FILTERS.map(p => (\n                    <button key={p} onClick={() => setSelectedPrice(p)}\n                      className=\"tag transition-all py-1.5 px-3\"\n                      style={{\n                        background: selectedPrice === p ? 'rgba(255,107,53,0.2)' : 'rgba(22,36,64,0.8)',\n                        color: selectedPrice === p ? '#FF9A66' : 'rgba(255,255,255,0.5)',\n                      }}\n                      id={`price-filter-${p}`}>{p}</button>\n                  ))}\n                </div>\n              </div>\n              <div>\n                <p className=\"text-white/50 text-xs font-semibold mb-2 uppercase tracking-wider\">Skill Level</p>\n                <div className=\"flex gap-2 flex-wrap\">\n                  {LEVEL_FILTERS.map(l => (\n                    <button key={l} onClick={() => setSelectedLevel(l)}\n                      className=\"tag transition-all py-1.5 px-3\"\n                      style={{\n                        background: selectedLevel === l ? 'rgba(78,205,196,0.18)' : 'rgba(22,36,64,0.8)',\n                        color: selectedLevel === l ? '#4ECDC4' : 'rgba(255,255,255,0.5)',\n                      }}\n                      id={`level-filter-${l}`}>{l}</button>\n                  ))}\n                </div>\n              </div>\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </div>\n\n      <div className=\"px-4 space-y-6\">\n        {/* Featured */}\n        {!query && selectedSport === 'all' && (\n          <motion.div\n            initial={{ opacity: 0, scale: 0.96 }}\n            animate={{ opacity: 1, scale: 1 }}\n            className=\"relative rounded-3xl overflow-hidden h-44 cursor-pointer\"\n            onClick={() => navigate('/venue/v1')}\n            id=\"featured-banner\"\n          >\n            <img src=\"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&q=80\" alt=\"Featured\" className=\"w-full h-full object-cover\" />\n            <div className=\"absolute inset-0\" style={{ background: 'linear-gradient(135deg, rgba(255,107,53,0.65) 0%, rgba(255,107,157,0.4) 100%)' }} />\n            <div className=\"absolute inset-0 p-5 flex flex-col justify-end\">\n              <span className=\"tag text-xs backdrop-blur-sm w-fit mb-2\" style={{ background: 'rgba(255,255,255,0.2)', color: 'white' }}>⭐ Featured</span>\n              <h2 className=\"font-display font-black text-xl text-white leading-tight\">Arena Sports Complex</h2>\n              <p className=\"text-white/80 text-xs mt-1\">Book badminton courts from ₹350/hr</p>\n            </div>\n          </motion.div>\n        )}\n\n        {/* Sport grid */}\n        {!query && selectedSport === 'all' && (\n          <div>\n            <h2 className=\"section-title mb-3\">Browse by Sport</h2>\n            <div className=\"grid grid-cols-4 gap-3\">\n              {SPORTS.slice(0, 8).map((s, i) => (\n                <motion.button\n                  key={s.id}\n                  whileTap={{ scale: 0.9 }}\n                  initial={{ opacity: 0, y: 16 }}\n                  animate={{ opacity: 1, y: 0 }}\n                  transition={{ delay: i * 0.04 }}\n                  onClick={() => setSelectedSport(s.id)}\n                  className=\"flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-card border border-white/5\"\n                  id={`quick-sport-${s.id}`}\n                >\n                  <span className=\"text-2xl\">{s.emoji}</span>\n                  <span className=\"text-white/60 text-xs\">{s.label}</span>\n                </motion.button>\n              ))}\n            </div>\n          </div>\n        )}\n\n        {/* Results */}\n        <div>\n          <div className=\"flex items-center justify-between mb-3\">\n            <h2 className=\"section-title\">\n              {query ? `\"${query}\"` : selectedSport !== 'all'\n                ? `${SPORTS.find(s => s.id === selectedSport)?.label || ''} Venues`\n                : 'Nearby Venues'}\n            </h2>\n            <span className=\"text-white/40 text-xs\">{filtered.length} found</span>\n          </div>\n\n          {filtered.length === 0 ? (\n            <div className=\"text-center py-16\">\n              <div className=\"text-5xl mb-4\">🔍</div>\n              <p className=\"text-white font-semibold\">No venues found</p>\n              <p className=\"text-white/50 text-sm mt-1\">Try adjusting filters</p>\n              <button\n                onClick={() => { setQuery(''); setSelectedSport('all'); setSelectedPrice('All'); setSelectedLevel('All Levels'); }}\n                className=\"btn-secondary mt-4 mx-auto w-fit\"\n              >\n                <X size={14} /> Clear filters\n              </button>\n            </div>\n          ) : (\n            <div className=\"space-y-4\">\n              {filtered.map((venue, i) => (\n                <ActivityCard key={venue.id} venue={venue} index={i} />\n              ))}\n            </div>\n          )}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\MyActivities.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                34,
+                73
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      },
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'Icon' is defined but never used.",
+        "line": 110,
+        "column": 26,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 110,
+        "endColumn": 30,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "Icon"
+            },
+            "fix": {
+              "range": [
+                4449,
+                4460
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'Icon'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion } from 'framer-motion';\nimport { useApp } from '../context/AppContext';\nimport { Calendar, Clock, X, RotateCcw, Trophy } from 'lucide-react';\nimport { useNavigate } from 'react-router-dom';\n\nconst TABS = ['Upcoming', 'Past'];\n\nfunction SessionCard({ session, onCancel, isPast }) {\n  const navigate = useNavigate();\n  const statusColors = {\n    confirmed: { bg: 'rgba(34,216,154,0.15)', color: '#22D89A', label: '✓ Confirmed' },\n    pending: { bg: 'rgba(255,215,0,0.15)', color: '#FFD700', label: '⏳ Pending' },\n    cancelled: { bg: 'rgba(255,77,139,0.15)', color: '#FF4D8B', label: '✗ Cancelled' },\n  };\n  const st = statusColors[session.status] || statusColors.confirmed;\n\n  return (\n    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className=\"card p-4 space-y-3\">\n      <div className=\"flex items-start justify-between\">\n        <div className=\"flex items-center gap-3\">\n          <div className=\"w-12 h-12 rounded-2xl bg-surface-dark flex items-center justify-center text-2xl\">\n            {session.sportEmoji}\n          </div>\n          <div>\n            <h3 className=\"text-white font-bold text-sm\">{session.venueName}</h3>\n            <p className=\"text-white/50 text-xs\">{session.sport}</p>\n          </div>\n        </div>\n        <span className=\"text-xs font-semibold px-2 py-1 rounded-lg\" style={{ background: st.bg, color: st.color }}>\n          {st.label}\n        </span>\n      </div>\n\n      <div className=\"flex gap-4\">\n        <div className=\"flex items-center gap-1.5\">\n          <Calendar size={12} className=\"text-white/40\" />\n          <span className=\"text-white/60 text-xs\">{session.date}</span>\n        </div>\n        <div className=\"flex items-center gap-1.5\">\n          <Clock size={12} className=\"text-white/40\" />\n          <span className=\"text-white/60 text-xs\">{session.time} • {session.duration}</span>\n        </div>\n      </div>\n\n      <div className=\"flex items-center justify-between border-t border-white/5 pt-3\">\n        <div>\n          <span className=\"text-white font-bold\">₹{session.price}</span>\n          {isPast && session.xpEarned && (\n            <span className=\"ml-2 text-accent-yellow text-xs font-semibold\">+{session.xpEarned} XP</span>\n          )}\n        </div>\n        <div className=\"flex gap-2\">\n          {!isPast && (\n            <>\n              <motion.button\n                whileTap={{ scale: 0.9 }}\n                onClick={() => navigate(`/booking/${session.venueId}`)}\n                className=\"btn-secondary text-xs py-2 px-3\"\n                id={`reschedule-btn-${session.id}`}\n              >\n                <RotateCcw size={12} /> Reschedule\n              </motion.button>\n              <motion.button\n                whileTap={{ scale: 0.9 }}\n                onClick={() => onCancel(session.id)}\n                className=\"w-9 h-9 rounded-xl bg-accent-pink/10 flex items-center justify-center\"\n                id={`cancel-btn-${session.id}`}\n              >\n                <X size={14} className=\"text-accent-pink\" />\n              </motion.button>\n            </>\n          )}\n          {isPast && (\n            <motion.button\n              whileTap={{ scale: 0.9 }}\n              onClick={() => navigate(`/booking/${session.venueId}`)}\n              className=\"btn-secondary text-xs py-2 px-3\"\n              id={`rebook-btn-${session.id}`}\n            >\n              Rebook\n            </motion.button>\n          )}\n        </div>\n      </div>\n    </motion.div>\n  );\n}\n\nexport default function MyActivities() {\n  const [tab, setTab] = useState('Upcoming');\n  const { state, dispatch } = useApp();\n\n  const sessions = tab === 'Upcoming' ? state.bookings : state.pastBookings;\n\n  return (\n    <div className=\"page-container pb-24\">\n      <div className=\"px-4 pt-12 pb-6\">\n        <h1 className=\"font-display font-black text-2xl text-white\">My Activities</h1>\n        <p className=\"text-white/50 text-sm mt-1\">Track your sports journey</p>\n      </div>\n\n      {/* Stats row */}\n      <div className=\"px-4 mb-6\">\n        <div className=\"grid grid-cols-3 gap-3\">\n          {[\n            { icon: Trophy, label: 'Sessions', value: state.user.sessionsCompleted, color: '#FFD700' },\n            { icon: Calendar, label: 'Upcoming', value: state.bookings.length, color: '#6C3BF5' },\n            { icon: Clock, label: 'Sports', value: state.user.sportsPlayed.length, color: '#22D89A' },\n          ].map(({ icon: Icon, label, value, color }) => (\n            <div key={label} className=\"card p-3 text-center\">\n              <Icon size={18} style={{ color }} className=\"mx-auto mb-1\" />\n              <div className=\"font-display font-black text-xl text-white\">{value}</div>\n              <div className=\"text-white/50 text-xs\">{label}</div>\n            </div>\n          ))}\n        </div>\n      </div>\n\n      {/* Tabs */}\n      <div className=\"px-4 mb-4\">\n        <div className=\"flex bg-surface-card rounded-2xl p-1\">\n          {TABS.map(t => (\n            <button\n              key={t}\n              onClick={() => setTab(t)}\n              className=\"flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200\"\n              style={{\n                background: tab === t ? 'linear-gradient(135deg, #6C3BF5, #FF4D8B)' : 'transparent',\n                color: tab === t ? 'white' : 'rgba(255,255,255,0.4)',\n              }}\n              id={`activities-tab-${t}`}\n            >\n              {t}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      {/* Session list */}\n      <div className=\"px-4 space-y-3\">\n        {sessions.length === 0 ? (\n          <div className=\"text-center py-16\">\n            <div className=\"text-5xl mb-4\">{tab === 'Upcoming' ? '🗓️' : '⚡'}</div>\n            <p className=\"text-white font-semibold\">No {tab.toLowerCase()} activities</p>\n            <p className=\"text-white/50 text-sm mt-1\">\n              {tab === 'Upcoming' ? 'Book a session to get started!' : 'Complete sessions to see history'}\n            </p>\n          </div>\n        ) : (\n          sessions.map(s => (\n            <SessionCard\n              key={s.id}\n              session={s}\n              isPast={tab === 'Past'}\n              onCancel={id => dispatch({ type: 'CANCEL_BOOKING', id })}\n            />\n          ))\n        )}\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Onboarding.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                43,
+                50
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion, AnimatePresence } from 'framer-motion';\nimport { useNavigate } from 'react-router-dom';\nimport { useApp } from '../context/AppContext';\nimport { SPORTS, SKILL_LEVELS } from '../data/mockData';\nimport { ChevronRight, MapPin, Zap } from 'lucide-react';\n\nconst STEPS = ['Welcome', 'Sports', 'Level', 'Location'];\n\nexport default function Onboarding() {\n  const [step, setStep] = useState(0);\n  const { state, dispatch } = useApp();\n  const navigate = useNavigate();\n\n  const canContinue = step === 0\n    || (step === 1 && state.selectedSports.length > 0)\n    || (step === 2 && state.skillLevel !== '')\n    || step === 3;\n\n  function nextStep() {\n    if (step < STEPS.length - 1) setStep(s => s + 1);\n    else finish();\n  }\n\n  function finish() {\n    dispatch({ type: 'COMPLETE_ONBOARDING', selectedSports: state.selectedSports, skillLevel: state.skillLevel });\n    navigate('/discover');\n  }\n\n  return (\n    <div className=\"min-h-screen flex flex-col relative overflow-hidden bg-surface-dark\">\n      {/* Background orbs */}\n      <div className=\"orb w-64 h-64 bg-primary/20 -top-16 -right-16\" />\n      <div className=\"orb w-48 h-48 bg-accent-pink/10 bottom-24 -left-12\" />\n\n      {/* Progress dots */}\n      <div className=\"flex justify-center gap-2 pt-14 pb-4 relative z-10\">\n        {STEPS.map((_, i) => (\n          <motion.div\n            key={i}\n            animate={{ width: i === step ? 24 : 8, opacity: i <= step ? 1 : 0.3 }}\n            className=\"h-2 rounded-full bg-primary\"\n            transition={{ duration: 0.3 }}\n          />\n        ))}\n      </div>\n\n      {/* Content */}\n      <div className=\"flex-1 px-6 flex flex-col relative z-10\">\n        <AnimatePresence mode=\"wait\">\n          {step === 0 && (\n            <motion.div\n              key=\"welcome\"\n              initial={{ opacity: 0, y: 30 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -30 }}\n              className=\"flex flex-col items-center text-center pt-8 gap-6\"\n            >\n              <motion.div\n                animate={{ rotate: [0, 10, -10, 0] }}\n                transition={{ repeat: Infinity, duration: 3 }}\n                className=\"text-8xl\"\n              >\n                🏆\n              </motion.div>\n              <div>\n                <h1 className=\"font-display text-4xl font-black text-white mb-3\">\n                  Welcome to <br />\n                  <span className=\"text-gradient\">SportsPulse</span>\n                </h1>\n                <p className=\"text-white/60 text-base leading-relaxed\">\n                  Discover, book & dominate sports near you. Level up your fitness game with XP, streaks & achievements.\n                </p>\n              </div>\n              <div className=\"flex flex-col gap-3 w-full mt-4\">\n                {['🎯 Find nearby venues & events', '📅 Book sessions in seconds', '🏅 Earn XP & unlock achievements'].map(item => (\n                  <div key={item} className=\"flex items-center gap-3 bg-surface-card rounded-2xl p-4\">\n                    <span className=\"text-xl\">{item.split(' ')[0]}</span>\n                    <span className=\"text-white/80 text-sm font-medium\">{item.slice(3)}</span>\n                  </div>\n                ))}\n              </div>\n            </motion.div>\n          )}\n\n          {step === 1 && (\n            <motion.div\n              key=\"sports\"\n              initial={{ opacity: 0, y: 30 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -30 }}\n              className=\"flex flex-col gap-6 pt-4\"\n            >\n              <div>\n                <h2 className=\"font-display font-black text-3xl text-white\">Pick your sports</h2>\n                <p className=\"text-white/50 mt-1\">Select all that interest you</p>\n              </div>\n              <div className=\"grid grid-cols-3 gap-3\">\n                {SPORTS.map(sport => {\n                  const selected = state.selectedSports.includes(sport.id);\n                  return (\n                    <motion.button\n                      key={sport.id}\n                      whileTap={{ scale: 0.93 }}\n                      onClick={() => dispatch({ type: 'TOGGLE_SPORT_SELECTION', sport: sport.id })}\n                      className=\"flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-200\"\n                      style={{\n                        borderColor: selected ? sport.color : 'rgba(255,255,255,0.08)',\n                        background: selected ? `${sport.color}18` : 'rgba(36,28,61,0.6)',\n                      }}\n                      id={`sport-btn-${sport.id}`}\n                    >\n                      <span className=\"text-3xl\">{sport.emoji}</span>\n                      <span className=\"text-xs font-semibold text-white\">{sport.label}</span>\n                    </motion.button>\n                  );\n                })}\n              </div>\n              <p className=\"text-white/40 text-xs text-center\">{state.selectedSports.length} selected</p>\n            </motion.div>\n          )}\n\n          {step === 2 && (\n            <motion.div\n              key=\"level\"\n              initial={{ opacity: 0, y: 30 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -30 }}\n              className=\"flex flex-col gap-6 pt-4\"\n            >\n              <div>\n                <h2 className=\"font-display font-black text-3xl text-white\">Your skill level</h2>\n                <p className=\"text-white/50 mt-1\">We'll match you with the right sessions</p>\n              </div>\n              <div className=\"flex flex-col gap-3\">\n                {[\n                  { level: 'Beginner', desc: 'Just starting out, learning the basics', icon: '🌱' },\n                  { level: 'Intermediate', desc: 'Comfortable with fundamentals', icon: '⚡' },\n                  { level: 'Advanced', desc: 'Experienced, playing competitively', icon: '🔥' },\n                  { level: 'Pro', desc: 'Elite level, tournament experience', icon: '🏆' },\n                ].map(({ level, desc, icon }) => {\n                  const selected = state.skillLevel === level;\n                  return (\n                    <motion.button\n                      key={level}\n                      whileTap={{ scale: 0.97 }}\n                      onClick={() => dispatch({ type: 'SET_SKILL_LEVEL', level })}\n                      className=\"flex items-center gap-4 p-4 rounded-2xl border-2 text-left transition-all duration-200\"\n                      style={{\n                        borderColor: selected ? '#6C3BF5' : 'rgba(255,255,255,0.08)',\n                        background: selected ? 'rgba(108,59,245,0.15)' : 'rgba(36,28,61,0.6)',\n                      }}\n                      id={`level-btn-${level}`}\n                    >\n                      <span className=\"text-3xl\">{icon}</span>\n                      <div>\n                        <div className=\"text-white font-bold\">{level}</div>\n                        <div className=\"text-white/50 text-xs\">{desc}</div>\n                      </div>\n                      {selected && <div className=\"ml-auto w-5 h-5 rounded-full bg-primary flex items-center justify-center\"><span className=\"text-white text-xs\">✓</span></div>}\n                    </motion.button>\n                  );\n                })}\n              </div>\n            </motion.div>\n          )}\n\n          {step === 3 && (\n            <motion.div\n              key=\"location\"\n              initial={{ opacity: 0, y: 30 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -30 }}\n              className=\"flex flex-col items-center gap-8 pt-8 text-center\"\n            >\n              <motion.div\n                animate={{ y: [0, -10, 0] }}\n                transition={{ repeat: Infinity, duration: 2 }}\n              >\n                <div className=\"w-28 h-28 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow mx-auto\">\n                  <MapPin size={52} className=\"text-white\" />\n                </div>\n              </motion.div>\n              <div>\n                <h2 className=\"font-display font-black text-3xl text-white\">Your location</h2>\n                <p className=\"text-white/50 mt-2 text-sm leading-relaxed\">\n                  Allow location access to discover sports venues and activities near you\n                </p>\n              </div>\n              <div className=\"card-glass p-4 w-full flex items-center gap-3\">\n                <MapPin size={18} className=\"text-accent-green\" />\n                <span className=\"text-white font-medium text-sm\">Gurgaon, Haryana</span>\n                <span className=\"ml-auto text-accent-green text-xs font-semibold\">Detected</span>\n              </div>\n              <div className=\"flex flex-col gap-3 w-full\">\n                <div className=\"flex items-center gap-3 text-left\">\n                  <Zap size={16} className=\"text-accent-yellow shrink-0\" />\n                  <span className=\"text-white/60 text-sm\">20+ venues within 5km of you</span>\n                </div>\n                <div className=\"flex items-center gap-3 text-left\">\n                  <Zap size={16} className=\"text-accent-yellow shrink-0\" />\n                  <span className=\"text-white/60 text-sm\">Real-time slot availability</span>\n                </div>\n              </div>\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </div>\n\n      {/* CTA Button */}\n      <div className=\"px-6 pb-10 pt-4 relative z-10\">\n        <motion.button\n          whileTap={{ scale: 0.97 }}\n          onClick={nextStep}\n          disabled={!canContinue}\n          className=\"btn-primary w-full disabled:opacity-40\"\n          id=\"onboarding-next-btn\"\n        >\n          {step === STEPS.length - 1 ? \"🚀 Let's Play!\" : 'Continue'}\n          <ChevronRight size={20} />\n        </motion.button>\n        {step > 0 && step < 2 && (\n          <button onClick={nextStep} className=\"btn-ghost w-full mt-2 text-center block\">\n            Skip for now\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Profile.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                43,
+                50
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      },
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'Icon' is defined but never used.",
+        "line": 214,
+        "column": 26,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 214,
+        "endColumn": 30,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "Icon"
+            },
+            "fix": {
+              "range": [
+                9796,
+                9807
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'Icon'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion, AnimatePresence } from 'framer-motion';\nimport { useApp } from '../context/AppContext';\nimport { ACHIEVEMENTS, getLevelInfo, LEVEL_THRESHOLDS } from '../data/mockData';\nimport XPProgressBar from '../components/XPProgressBar';\nimport AchievementBadge from '../components/AchievementBadge';\nimport { Settings, Edit3, MapPin, Trophy, Flame, Zap, X, Bell, Moon, Shield, HelpCircle, LogOut, ChevronRight, Check } from 'lucide-react';\nimport { useNavigate } from 'react-router-dom';\n\nconst LEVEL_PATH = [\n  { name: 'Rookie', icon: '🌱', color: '#888', xp: 0 },\n  { name: 'Beginner', icon: '⚡', color: '#00E87A', xp: 500 },\n  { name: 'Intermediate', icon: '🔥', color: '#4ECDC4', xp: 1500 },\n  { name: 'Advanced', icon: '💎', color: '#FF6B35', xp: 3000 },\n  { name: 'Pro', icon: '🏆', color: '#FF6B9D', xp: 5000 },\n  { name: 'Elite', icon: '👑', color: '#FFE66D', xp: 8000 },\n  { name: 'Legend', icon: '🌟', color: '#5B8DEF', xp: 12000 },\n];\n\nconst SETTINGS_ITEMS = [\n  { group: 'Preferences', items: [\n    { icon: Bell, label: 'Push Notifications', type: 'toggle', defaultOn: true },\n    { icon: Moon, label: 'Dark Mode', type: 'toggle', defaultOn: true },\n  ]},\n  { group: 'Account', items: [\n    { icon: Shield, label: 'Privacy & Security', type: 'nav' },\n    { icon: HelpCircle, label: 'Help & Support', type: 'nav' },\n  ]},\n];\n\nfunction SettingsModal({ onClose }) {\n  const [toggles, setToggles] = useState({ 'Push Notifications': true, 'Dark Mode': true });\n\n  function flip(label) {\n    setToggles(t => ({ ...t, [label]: !t[label] }));\n  }\n\n  return (\n    <motion.div\n      initial={{ opacity: 0 }}\n      animate={{ opacity: 1 }}\n      exit={{ opacity: 0 }}\n      className=\"fixed inset-0 z-50 flex items-end justify-center\"\n      style={{ background: 'rgba(6,13,31,0.85)', backdropFilter: 'blur(8px)' }}\n      onClick={e => e.target === e.currentTarget && onClose()}\n    >\n      <motion.div\n        initial={{ y: 400 }}\n        animate={{ y: 0 }}\n        exit={{ y: 400 }}\n        transition={{ type: 'spring', stiffness: 300, damping: 30 }}\n        className=\"w-full max-w-[430px] rounded-t-3xl overflow-hidden\"\n        style={{ background: '#10172A', borderTop: '1px solid rgba(255,255,255,0.08)' }}\n      >\n        {/* Handle */}\n        <div className=\"flex justify-center pt-3 pb-1\">\n          <div className=\"w-10 h-1 rounded-full bg-white/20\" />\n        </div>\n\n        {/* Header */}\n        <div className=\"flex items-center justify-between px-5 py-3 border-b border-white/5\">\n          <h2 className=\"font-display font-bold text-white text-lg\">Settings</h2>\n          <motion.button whileTap={{ scale: 0.9 }} onClick={onClose}\n            className=\"w-8 h-8 rounded-xl bg-surface-card flex items-center justify-center\">\n            <X size={16} className=\"text-white\" />\n          </motion.button>\n        </div>\n\n        {/* Settings list */}\n        <div className=\"px-5 pb-6 pt-3 space-y-5\">\n          {SETTINGS_ITEMS.map(group => (\n            <div key={group.group}>\n              <p className=\"text-white/40 text-xs uppercase tracking-wider font-semibold mb-2\">{group.group}</p>\n              <div className=\"card overflow-hidden divide-y divide-white/5\">\n                {group.items.map(item => {\n                  const Icon = item.icon;\n                  return (\n                    <div key={item.label} className=\"flex items-center gap-3 p-4\">\n                      <div className=\"w-8 h-8 rounded-xl flex items-center justify-center\"\n                        style={{ background: 'rgba(255,107,53,0.15)' }}>\n                        <Icon size={16} style={{ color: '#FF9A66' }} />\n                      </div>\n                      <span className=\"text-white text-sm font-medium flex-1\">{item.label}</span>\n                      {item.type === 'toggle' ? (\n                        <motion.button\n                          whileTap={{ scale: 0.9 }}\n                          onClick={() => flip(item.label)}\n                          className=\"w-11 h-6 rounded-full transition-colors relative\"\n                          style={{ background: toggles[item.label] ? '#FF6B35' : 'rgba(255,255,255,0.1)' }}\n                          id={`toggle-${item.label.replace(/ /g, '-').toLowerCase()}`}\n                        >\n                          <motion.div\n                            animate={{ x: toggles[item.label] ? 22 : 2 }}\n                            className=\"absolute top-1 w-4 h-4 rounded-full bg-white\"\n                            transition={{ type: 'spring', stiffness: 500 }}\n                          />\n                        </motion.button>\n                      ) : (\n                        <ChevronRight size={16} className=\"text-white/30\" />\n                      )}\n                    </div>\n                  );\n                })}\n              </div>\n            </div>\n          ))}\n\n          {/* Sign out */}\n          <motion.button\n            whileTap={{ scale: 0.97 }}\n            className=\"w-full flex items-center gap-3 p-4 rounded-2xl border border-red-500/20\"\n            style={{ background: 'rgba(239,68,68,0.08)' }}\n            id=\"sign-out-btn\"\n          >\n            <LogOut size={16} className=\"text-red-400\" />\n            <span className=\"text-red-400 font-medium text-sm\">Sign Out</span>\n          </motion.button>\n        </div>\n      </motion.div>\n    </motion.div>\n  );\n}\n\nexport default function Profile() {\n  const { state } = useApp();\n  const { user } = state;\n  const navigate = useNavigate();\n  const [showSettings, setShowSettings] = useState(false);\n  const lvl = getLevelInfo(user.xp);\n  const currentLevelIndex = LEVEL_PATH.findIndex(l => l.name === lvl.name);\n\n  return (\n    <div className=\"page-container pb-24\">\n      <AnimatePresence>\n        {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}\n      </AnimatePresence>\n\n      {/* Header */}\n      <div className=\"relative overflow-hidden\">\n        <div className=\"absolute inset-0\" style={{ background: 'linear-gradient(180deg, rgba(255,107,53,0.12) 0%, transparent 100%)' }} />\n        <div className=\"orb w-48 h-48 opacity-15\" style={{ background: '#FF6B35', top: '-4rem', right: '-4rem' }} />\n        <div className=\"orb w-32 h-32 opacity-10\" style={{ background: '#4ECDC4', top: '4rem', left: '-2rem' }} />\n\n        <div className=\"relative z-10 px-4 pt-12 pb-6\">\n          <div className=\"flex items-center justify-between mb-5\">\n            <h1 className=\"font-display font-black text-2xl text-white\">Profile</h1>\n            <div className=\"flex gap-2\">\n              <motion.button whileTap={{ scale: 0.9 }}\n                className=\"w-10 h-10 rounded-2xl bg-surface-card flex items-center justify-center border border-white/10\"\n                id=\"edit-profile-btn\">\n                <Edit3 size={18} className=\"text-white\" />\n              </motion.button>\n              <motion.button\n                whileTap={{ scale: 0.9 }}\n                onClick={() => setShowSettings(true)}\n                className=\"w-10 h-10 rounded-2xl bg-surface-card flex items-center justify-center border border-white/10\"\n                id=\"settings-btn\"\n              >\n                <Settings size={18} className=\"text-white\" />\n              </motion.button>\n            </div>\n          </div>\n\n          {/* Avatar */}\n          <div className=\"flex items-center gap-4\">\n            <div className=\"relative\">\n              <motion.div\n                animate={{ boxShadow: ['0 0 20px rgba(255,107,53,0.4)', '0 0 40px rgba(255,107,53,0.7)', '0 0 20px rgba(255,107,53,0.4)'] }}\n                transition={{ repeat: Infinity, duration: 2.5 }}\n                className=\"w-20 h-20 rounded-3xl flex items-center justify-center font-display font-black text-2xl text-white\"\n                style={{ background: 'linear-gradient(135deg, #FF6B35, #FF6B9D)' }}\n              >\n                {user.avatar}\n              </motion.div>\n              <div\n                className=\"absolute -bottom-1 -right-1 w-7 h-7 rounded-xl flex items-center justify-center font-bold border-2\"\n                style={{ background: lvl.color, borderColor: '#060D1F', fontSize: '11px', color: lvl.level >= 5 ? '#060D1F' : 'white' }}\n              >\n                {lvl.level}\n              </div>\n            </div>\n            <div>\n              <h2 className=\"font-display font-black text-xl text-white\">{user.name}</h2>\n              <div className=\"flex items-center gap-1.5 mt-0.5\">\n                <MapPin size={12} className=\"text-white/40\" />\n                <span className=\"text-white/50 text-sm\">{state.location}</span>\n              </div>\n              <div className=\"flex items-center gap-2 mt-2\">\n                <span className=\"level-badge text-xs\" style={{ background: `${lvl.color}25`, color: lvl.color }}>\n                  {lvl.name}\n                </span>\n                <div className=\"flex items-center gap-1\">\n                  <Flame size={14} style={{ color: '#FF6B35' }} fill=\"#FF6B35\" />\n                  <span className=\"text-xs font-semibold\" style={{ color: '#FF9A66' }}>{user.streak} day streak</span>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <div className=\"px-4 space-y-5\">\n        {/* XP Bar */}\n        <div className=\"card p-5\">\n          <XPProgressBar xp={user.xp} />\n        </div>\n\n        {/* Stats */}\n        <div className=\"grid grid-cols-3 gap-3\">\n          {[\n            { icon: Trophy, label: 'Sessions', value: user.sessionsCompleted, color: '#FFE66D' },\n            { icon: Zap, label: 'Total XP', value: user.xp.toLocaleString(), color: '#FF6B35' },\n            { icon: Flame, label: 'Best Streak', value: `${user.longestStreak}d`, color: '#FF6B9D' },\n          ].map(({ icon: Icon, label, value, color }) => (\n            <div key={label} className=\"card p-3 text-center\">\n              <Icon size={16} style={{ color }} className=\"mx-auto mb-1\" />\n              <div className=\"font-display font-black text-lg text-white\">{value}</div>\n              <div className=\"text-white/40 text-xs\">{label}</div>\n            </div>\n          ))}\n        </div>\n\n        {/* Level Journey */}\n        <div className=\"card p-5\">\n          <h2 className=\"section-title mb-5\">Level Journey</h2>\n          <div className=\"relative\">\n            <div className=\"absolute left-6 top-6 bottom-6 w-0.5 bg-white/8\" />\n            <div\n              className=\"absolute left-6 top-6 w-0.5 transition-all duration-1000\"\n              style={{\n                height: `${(currentLevelIndex / (LEVEL_PATH.length - 1)) * 100}%`,\n                background: 'linear-gradient(180deg, #FF6B35, #FF6B9D)',\n              }}\n            />\n            <div className=\"space-y-4\">\n              {LEVEL_PATH.map((node, i) => {\n                const isReached = i <= currentLevelIndex;\n                const isCurrent = i === currentLevelIndex;\n                return (\n                  <motion.div\n                    key={node.name}\n                    initial={{ opacity: 0, x: -20 }}\n                    whileInView={{ opacity: 1, x: 0 }}\n                    viewport={{ once: true }}\n                    transition={{ delay: i * 0.08 }}\n                    className=\"flex items-center gap-4\"\n                  >\n                    <motion.div\n                      animate={isCurrent ? {\n                        boxShadow: [`0 0 0px ${node.color}00`, `0 0 20px ${node.color}90`, `0 0 0px ${node.color}00`]\n                      } : {}}\n                      transition={{ repeat: Infinity, duration: 2 }}\n                      className=\"w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 relative z-10 border-2\"\n                      style={{\n                        background: isReached ? `${node.color}22` : 'rgba(22,36,64,0.5)',\n                        borderColor: isReached ? node.color : 'rgba(255,255,255,0.08)',\n                      }}\n                    >\n                      {isReached ? node.icon : <div className=\"w-3 h-3 rounded-full bg-white/15\" />}\n                    </motion.div>\n                    <div className=\"flex-1\">\n                      <div className={`font-bold text-sm ${isReached ? 'text-white' : 'text-white/25'}`}>{node.name}</div>\n                      <div className=\"text-white/30 text-xs\">{node.xp.toLocaleString()} XP</div>\n                    </div>\n                    {isCurrent && (\n                      <span className=\"text-xs font-bold px-2 py-1 rounded-full\" style={{ background: `${node.color}22`, color: node.color }}>\n                        You are here\n                      </span>\n                    )}\n                    {isReached && !isCurrent && <span className=\"text-xs font-semibold\" style={{ color: '#00E87A' }}>✓ Done</span>}\n                  </motion.div>\n                );\n              })}\n            </div>\n          </div>\n        </div>\n\n        <div className=\"card p-5\">\n          <h2 className=\"section-title mb-3\">Sports Played</h2>\n          <div className=\"flex flex-wrap gap-2\">\n            {user.sportsPlayed.map(s => (\n              <span key={s} className=\"tag-primary py-2 px-4 text-sm\">{s}</span>\n            ))}\n          </div>\n        </div>\n\n        <div className=\"pb-4\">\n          <div className=\"flex items-center justify-between mb-3\">\n            <h2 className=\"section-title\">Achievements</h2>\n            <button className=\"text-sm font-semibold\" style={{ color: '#FF9A66' }} onClick={() => navigate('/tracker')}>\n              See All\n            </button>\n          </div>\n          <div className=\"grid grid-cols-4 gap-2\">\n            {ACHIEVEMENTS.filter(a => a.unlocked).map((a, i) => (\n              <AchievementBadge key={a.id} achievement={a} index={i} />\n            ))}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\Tracker.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 1,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 1,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                0,
+                39
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      },
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'Icon' is defined but never used.",
+        "line": 77,
+        "column": 26,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 77,
+        "endColumn": 30,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "Icon"
+            },
+            "fix": {
+              "range": [
+                3495,
+                3506
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'Icon'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 2,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { motion } from 'framer-motion';\nimport { useApp } from '../context/AppContext';\nimport { ACHIEVEMENTS, WEEKLY_ACTIVITY, getLevelInfo } from '../data/mockData';\nimport XPProgressBar from '../components/XPProgressBar';\nimport AchievementBadge from '../components/AchievementBadge';\nimport { Flame, Zap, Target, TrendingUp } from 'lucide-react';\nimport { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from 'recharts';\n\nconst DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];\n\nconst CustomTooltip = ({ active, payload }) => {\n  if (active && payload && payload.length) {\n    return (\n      <div className=\"bg-surface-card border border-white/10 rounded-xl px-3 py-2 text-xs text-white\">\n        {payload[0].value} XP\n      </div>\n    );\n  }\n  return null;\n};\n\nexport default function Tracker() {\n  const { state } = useApp();\n  const { user } = state;\n  const lvl = getLevelInfo(user.xp);\n\n  const unlockedCount = ACHIEVEMENTS.filter(a => a.unlocked).length;\n\n  return (\n    <div className=\"page-container pb-24\">\n      {/* Hero Header */}\n      <div className=\"relative overflow-hidden\">\n        <div className=\"orb w-48 h-48 bg-primary/20 -top-10 -right-10\" />\n        <div className=\"orb w-32 h-32 bg-accent-green/10 top-20 -left-8\" />\n        <div className=\"px-4 pt-12 pb-6 relative z-10\">\n          <h1 className=\"font-display font-black text-2xl text-white\">Your Tracker</h1>\n          <p className=\"text-white/50 text-sm mt-1\">Level up your game</p>\n        </div>\n      </div>\n\n      <div className=\"px-4 space-y-5\">\n        {/* XP & Level Card */}\n        <motion.div\n          initial={{ opacity: 0, y: 20 }}\n          animate={{ opacity: 1, y: 0 }}\n          className=\"relative overflow-hidden rounded-3xl p-5\"\n          style={{ background: 'linear-gradient(135deg, #1A1130 0%, #2a1a4a 100%)', border: '1px solid rgba(108,59,245,0.2)' }}\n        >\n          <div className=\"orb w-32 h-32 bg-primary/20 -top-8 -right-8\" />\n          <div className=\"relative z-10\">\n            <div className=\"flex items-center justify-between mb-4\">\n              <div>\n                <p className=\"text-white/50 text-xs uppercase tracking-wider\">Current Level</p>\n                <div className=\"flex items-center gap-2 mt-1\">\n                  <h2 className=\"font-display font-black text-3xl text-white\">{lvl.name}</h2>\n                  <span className=\"text-2xl\">\n                    {lvl.level <= 1 ? '🌱' : lvl.level <= 2 ? '⚡' : lvl.level <= 3 ? '🔥' : lvl.level <= 4 ? '💎' : '👑'}\n                  </span>\n                </div>\n              </div>\n              <div className=\"text-right\">\n                <div className=\"font-display font-black text-4xl text-gradient\">{lvl.level}</div>\n                <p className=\"text-white/40 text-xs\">Level</p>\n              </div>\n            </div>\n            <XPProgressBar xp={user.xp} />\n          </div>\n        </motion.div>\n\n        {/* Stats grid */}\n        <div className=\"grid grid-cols-2 gap-3\">\n          {[\n            { icon: Target, label: 'Sessions Done', value: user.sessionsCompleted, color: '#6C3BF5', sub: 'all time' },\n            { icon: Zap, label: 'Total XP', value: `${user.xp.toLocaleString()}`, color: '#FFD700', sub: 'earned' },\n            { icon: Flame, label: 'Current Streak', value: `${user.streak} days`, color: '#FF7B3A', sub: 'keep it up!' },\n            { icon: TrendingUp, label: 'Sports Played', value: user.sportsPlayed.length, color: '#22D89A', sub: 'unique sports' },\n          ].map(({ icon: Icon, label, value, color, sub }) => (\n            <motion.div\n              key={label}\n              initial={{ opacity: 0, scale: 0.9 }}\n              animate={{ opacity: 1, scale: 1 }}\n              className=\"card p-4\"\n            >\n              <div className=\"flex items-start justify-between mb-3\">\n                <div className=\"w-9 h-9 rounded-xl flex items-center justify-center\" style={{ background: `${color}20` }}>\n                  <Icon size={18} style={{ color }} />\n                </div>\n              </div>\n              <div className=\"font-display font-black text-2xl text-white\">{value}</div>\n              <div className=\"text-white/60 text-xs font-medium mt-0.5\">{label}</div>\n              <div className=\"text-white/30 text-xs\">{sub}</div>\n            </motion.div>\n          ))}\n        </div>\n\n        {/* Streak Calendar */}\n        <div className=\"card p-5\">\n          <div className=\"flex items-center justify-between mb-4\">\n            <div>\n              <h2 className=\"section-title\">Weekly Streak</h2>\n              <p className=\"text-white/40 text-xs mt-0.5\">Longest: {user.longestStreak} days</p>\n            </div>\n            <div className=\"flex items-center gap-1.5 bg-accent-orange/10 px-3 py-1.5 rounded-xl\">\n              <Flame size={16} className=\"text-accent-orange\" fill=\"#FF7B3A\" />\n              <span className=\"text-accent-orange font-bold text-sm\">{user.streak}</span>\n            </div>\n          </div>\n          <div className=\"flex justify-between gap-2\">\n            {DAYS.map((day, i) => (\n              <div key={i} className=\"flex flex-col items-center gap-2 flex-1\">\n                <div className={`streak-day w-full aspect-square ${user.streakDays[i] ? 'active' : 'inactive'}`}>\n                  {user.streakDays[i] ? '🔥' : day}\n                </div>\n                <span className=\"text-white/40 text-xs\">{day}</span>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        {/* Weekly Activity Chart */}\n        <div className=\"card p-5\">\n          <h2 className=\"section-title mb-4\">Weekly Activity</h2>\n          <div className=\"h-40\">\n            <ResponsiveContainer width=\"100%\" height=\"100%\">\n              <BarChart data={WEEKLY_ACTIVITY} barSize={24}>\n                <XAxis dataKey=\"day\" axisLine={false} tickLine={false} tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }} />\n                <YAxis hide />\n                <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(108,59,245,0.1)', radius: 8 }} />\n                <Bar dataKey=\"xp\" fill=\"url(#xpGrad)\" radius={[8, 8, 0, 0]} />\n                <defs>\n                  <linearGradient id=\"xpGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n                    <stop offset=\"0%\" stopColor=\"#6C3BF5\" />\n                    <stop offset=\"100%\" stopColor=\"#FF4D8B\" />\n                  </linearGradient>\n                </defs>\n              </BarChart>\n            </ResponsiveContainer>\n          </div>\n        </div>\n\n        {/* Achievements */}\n        <div>\n          <div className=\"flex items-center justify-between mb-3\">\n            <h2 className=\"section-title\">Achievements</h2>\n            <span className=\"text-white/40 text-xs\">{unlockedCount}/{ACHIEVEMENTS.length} unlocked</span>\n          </div>\n          <div className=\"grid grid-cols-4 gap-2\">\n            {ACHIEVEMENTS.map((a, i) => (\n              <AchievementBadge key={a.id} achievement={a} index={i} />\n            ))}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\autopark\\src\\pages\\VenueDetail.jsx",
+    "messages": [
+      {
+        "ruleId": "no-unused-vars",
+        "severity": 2,
+        "message": "'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.",
+        "line": 2,
+        "column": 10,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 2,
+        "endColumn": 16,
+        "suggestions": [
+          {
+            "messageId": "removeVar",
+            "data": {
+              "varName": "motion"
+            },
+            "fix": {
+              "range": [
+                34,
+                73
+              ],
+              "text": ""
+            },
+            "desc": "Remove unused variable 'motion'."
+          }
+        ]
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 1,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "import { useState } from 'react';\nimport { motion } from 'framer-motion';\nimport { useParams, useNavigate } from 'react-router-dom';\nimport { Star, MapPin, ChevronLeft, Share2, Heart, Clock, Users, ChevronRight } from 'lucide-react';\nimport { VENUES, REVIEWS } from '../data/mockData';\n\nexport default function VenueDetail() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  const venue = VENUES.find(v => v.id === id) || VENUES[0];\n  const [liked, setLiked] = useState(false);\n  const [selectedImg, setSelectedImg] = useState(0);\n\n  return (\n    <div className=\"min-h-screen pb-28\" style={{ background: '#060D1F' }}>\n      {/* Hero Image */}\n      <div className=\"relative h-72 overflow-hidden\">\n        <motion.img\n          key={selectedImg}\n          initial={{ scale: 1.08, opacity: 0 }}\n          animate={{ scale: 1, opacity: 1 }}\n          transition={{ duration: 0.5 }}\n          src={venue.images[selectedImg]}\n          alt={venue.name}\n          className=\"w-full h-full object-cover\"\n        />\n        <div className=\"absolute inset-0\" style={{ background: 'linear-gradient(to top, rgba(6,13,31,1) 0%, rgba(6,13,31,0.3) 50%, transparent 100%)' }} />\n\n        {/* Top buttons */}\n        <div className=\"absolute top-12 left-4 right-4 flex justify-between\">\n          <motion.button whileTap={{ scale: 0.9 }} onClick={() => navigate(-1)}\n            className=\"w-10 h-10 bg-black/40 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/10\"\n            id=\"venue-back-btn\">\n            <ChevronLeft size={20} className=\"text-white\" />\n          </motion.button>\n          <div className=\"flex gap-2\">\n            <motion.button whileTap={{ scale: 0.9 }}\n              className=\"w-10 h-10 bg-black/40 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/10\">\n              <Share2 size={18} className=\"text-white\" />\n            </motion.button>\n            <motion.button whileTap={{ scale: 0.9 }} onClick={() => setLiked(!liked)}\n              className=\"w-10 h-10 bg-black/40 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/10\"\n              id=\"venue-like-btn\">\n              <Heart size={18} fill={liked ? '#FF6B9D' : 'transparent'} style={{ color: liked ? '#FF6B9D' : 'white' }} />\n            </motion.button>\n          </div>\n        </div>\n\n        {/* Image dots */}\n        {venue.images.length > 1 && (\n          <div className=\"absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2\">\n            {venue.images.map((_, i) => (\n              <button key={i} onClick={() => setSelectedImg(i)}\n                className={`h-1.5 rounded-full transition-all ${i === selectedImg ? 'w-6 bg-white' : 'w-1.5 bg-white/40'}`} />\n            ))}\n          </div>\n        )}\n      </div>\n\n      {/* Content */}\n      <div className=\"px-4 -mt-6 space-y-5\">\n        {/* Title card */}\n        <div className=\"card p-5\">\n          <div className=\"flex items-start gap-3\">\n            <div className=\"flex-1\">\n              <div className=\"flex items-center gap-2 mb-1\">\n                <span className=\"tag-primary\">{venue.sportEmoji} {venue.sport.charAt(0).toUpperCase() + venue.sport.slice(1)}</span>\n                {venue.popular && <span className=\"tag text-xs\" style={{ background: 'rgba(255,230,109,0.15)', color: '#FFE66D' }}>🔥 Popular</span>}\n              </div>\n              <h1 className=\"font-display font-black text-xl text-white leading-tight\">{venue.name}</h1>\n            </div>\n            <div className=\"text-right shrink-0\">\n              <div className=\"font-display font-black text-xl text-white\">₹{venue.price}</div>\n              <div className=\"text-white/50 text-xs\">{venue.priceUnit}</div>\n            </div>\n          </div>\n\n          <div className=\"flex items-center gap-4 mt-3\">\n            <div className=\"flex items-center gap-1.5\">\n              <MapPin size={14} style={{ color: '#00E87A' }} />\n              <span className=\"text-white/60 text-sm\">{venue.address}</span>\n            </div>\n            <span className=\"text-white/30\">•</span>\n            <span className=\"text-white/50 text-sm\">{venue.distance}</span>\n          </div>\n\n          <div className=\"flex items-center gap-2 mt-3\">\n            <div className=\"flex items-center gap-1\">\n              {[...Array(5)].map((_, i) => (\n                <Star key={i} size={14} fill={i < Math.floor(venue.rating) ? '#FFE66D' : 'transparent'} style={{ color: '#FFE66D' }} />\n              ))}\n            </div>\n            <span className=\"text-white font-semibold text-sm\">{venue.rating}</span>\n            <span className=\"text-white/40 text-sm\">({venue.reviewCount} reviews)</span>\n          </div>\n        </div>\n\n        {/* Amenities */}\n        <div>\n          <h2 className=\"section-title mb-3\">Amenities</h2>\n          <div className=\"scroll-row\">\n            {venue.amenities.map(a => (\n              <span key={a} className=\"shrink-0 text-xs text-white/70 px-3 py-2 rounded-xl border border-white/8\"\n                style={{ background: 'rgba(22,36,64,0.8)' }}>\n                ✓ {a}\n              </span>\n            ))}\n          </div>\n        </div>\n\n        {/* Description */}\n        <div>\n          <h2 className=\"section-title mb-2\">About</h2>\n          <p className=\"text-white/60 text-sm leading-relaxed\">{venue.description}</p>\n        </div>\n\n        {/* Slots preview */}\n        <div>\n          <div className=\"flex items-center justify-between mb-3\">\n            <h2 className=\"section-title\">Available Slots</h2>\n            <span className=\"text-white/40 text-xs\">{venue.slots.filter(s => s.available).length} open</span>\n          </div>\n          <div className=\"scroll-row\">\n            {venue.slots.filter(s => s.available).slice(0, 6).map(slot => (\n              <motion.button\n                key={slot.time}\n                whileHover={{ scale: 1.05 }}\n                whileTap={{ scale: 0.95 }}\n                onClick={() => navigate(`/booking/${venue.id}`)}\n                className=\"shrink-0 flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl transition-all\"\n                style={{ background: 'rgba(255,107,53,0.12)', border: '1px solid rgba(255,107,53,0.35)', color: '#FF9A66' }}\n                id={`slot-btn-${slot.time.replace(/[\\s:]/g, '-')}`}\n              >\n                <Clock size={12} />\n                {slot.time}\n              </motion.button>\n            ))}\n          </div>\n        </div>\n\n        {/* Reviews */}\n        <div className=\"pb-4\">\n          <h2 className=\"section-title mb-3\">Reviews</h2>\n          <div className=\"space-y-3\">\n            {REVIEWS.map((r, i) => (\n              <motion.div\n                key={r.id}\n                initial={{ opacity: 0, x: -30 }}\n                whileInView={{ opacity: 1, x: 0 }}\n                viewport={{ once: true }}\n                transition={{ delay: i * 0.1 }}\n                className=\"card p-4\"\n              >\n                <div className=\"flex items-center gap-3 mb-2\">\n                  <div className=\"w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold\"\n                    style={{ background: 'rgba(255,107,53,0.2)', color: '#FF9A66' }}>\n                    {r.avatar}\n                  </div>\n                  <div className=\"flex-1\">\n                    <div className=\"text-white text-sm font-semibold\">{r.user}</div>\n                    <div className=\"flex items-center gap-1\">\n                      {[...Array(r.rating)].map((_, i) => <Star key={i} size={10} fill=\"#FFE66D\" style={{ color: '#FFE66D' }} />)}\n                      <span className=\"text-white/40 text-xs ml-1\">{r.date}</span>\n                    </div>\n                  </div>\n                </div>\n                <p className=\"text-white/60 text-sm leading-relaxed\">{r.comment}</p>\n              </motion.div>\n            ))}\n          </div>\n        </div>\n      </div>\n\n      {/* HIGHLIGHTED Book Now CTA */}\n      <div className=\"fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 py-4 z-40\"\n        style={{ background: 'linear-gradient(to top, rgba(6,13,31,0.98) 60%, transparent)' }}>\n        <motion.button\n          whileTap={{ scale: 0.96 }}\n          onClick={() => navigate(`/booking/${venue.id}`)}\n          className=\"btn-book-now w-full text-base relative overflow-hidden\"\n          id=\"book-now-btn\"\n        >\n          {/* Shimmer overlay */}\n          <motion.div\n            className=\"absolute inset-0 pointer-events-none\"\n            style={{\n              background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%)',\n            }}\n            animate={{ x: ['-100%', '200%'] }}\n            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut', repeatDelay: 1 }}\n          />\n          ⚡ Book Now — ₹{venue.price}/{venue.priceUnit.split(' ')[1] || 'hr'}\n          <ChevronRight size={20} />\n        </motion.button>\n      </div>\n    </div>\n  );\n}\n",
+    "usedDeprecatedRules": []
+  }
+]

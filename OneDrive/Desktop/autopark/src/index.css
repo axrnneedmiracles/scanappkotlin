@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-dark text-white font-sans;
+    overscroll-behavior: none;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+}
+
+@layer components {
+  /* Animated background blobs */
+  .animated-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .animated-bg .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    animation: bgShift var(--dur, 12s) ease-in-out infinite alternate;
+  }
+
+  .animated-bg .blob-1 {
+    width: 320px; height: 320px;
+    background: #C8FF00;
+    top: -80px; left: -80px;
+    --dur: 11s;
+  }
+
+  .animated-bg .blob-2 {
+    width: 280px; height: 280px;
+    background: #4ECDC4;
+    bottom: 20%; right: -60px;
+    --dur: 14s;
+    animation-direction: alternate-reverse;
+  }
+
+  .animated-bg .blob-3 {
+    width: 200px; height: 200px;
+    background: #FF6B9D;
+    top: 45%; left: 30%;
+    --dur: 9s;
+  }
+
+  .page-container {
+    @apply mx-auto min-h-screen relative;
+    width: 100%;
+    max-width: 430px;
+    overflow-x: hidden;
+  }
+
+  .card {
+    @apply bg-surface-card rounded-3xl shadow-card overflow-hidden;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .card-glass {
+    background: rgba(22, 36, 64, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    @apply rounded-3xl border border-white/10;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-primary text-white font-semibold rounded-2xl py-4 px-6
+           active:scale-95 transition-all duration-200 shadow-glow-coral
+           flex items-center justify-center gap-2 font-display text-base;
+  }
+
+  .btn-book-now {
+    @apply btn-primary;
+    animation: pulseGlowBook 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseGlowBook {
+    0% { box-shadow: 0 0 20px rgba(255,77,77,0.5), 0 0 40px rgba(255,77,77,0.2); transform: scale(1); }
+    100% { box-shadow: 0 0 40px rgba(255,77,77,0.9), 0 0 80px rgba(255,77,77,0.6); transform: scale(1.02); border: 1px solid rgba(255,77,77,0.8); }
+  }
+
+  .btn-secondary {
+    @apply bg-surface-card text-white font-semibold rounded-2xl py-3 px-5
+           border border-white/10 active:scale-95 transition-all duration-200
+           flex items-center justify-center gap-2 text-sm;
+  }
+
+  .btn-ghost {
+    @apply text-white/70 font-medium rounded-xl py-2 px-4
+           active:scale-95 transition-all duration-200 text-sm;
+  }
+
+  .tag {
+    @apply text-xs font-semibold px-3 py-1 rounded-full inline-flex items-center gap-1;
+  }
+
+  .tag-primary {
+    @apply tag;
+    background: rgba(200,255,0,0.18);
+    color: #FF9A66;
+  }
+
+  .tag-green {
+    @apply tag bg-accent-green/20 text-accent-green;
+  }
+
+  .section-title {
+    @apply font-display text-xl font-bold text-white;
+  }
+
+  .sub-text {
+    @apply text-white/50 text-sm;
+  }
+
+  .input-field {
+    @apply bg-surface-card border border-white/10 rounded-2xl px-4 py-3 text-white
+           placeholder:text-white/30 outline-none
+           transition-colors text-sm w-full;
+  }
+
+  .input-field:focus {
+    border-color: rgba(200,255,0,0.5);
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center gap-1 py-2 px-3 transition-all duration-300
+           flex-1 min-w-0 cursor-pointer;
+  }
+
+  .level-badge {
+    @apply text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider;
+  }
+
+  .achievement-badge {
+    @apply flex flex-col items-center gap-1.5 p-3 rounded-2xl transition-all duration-300;
+  }
+
+  /* Scrollable row with hidden scrollbar */
+  .scroll-row {
+    @apply flex gap-3 overflow-x-auto pb-2;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* XP Bar */
+  .xp-bar-track {
+    @apply w-full h-3 rounded-full bg-surface-dark overflow-hidden;
+  }
+
+  .xp-bar-fill {
+    @apply h-full rounded-full bg-gradient-xp transition-all duration-1000 ease-out;
+  }
+
+  /* Streak day */
+  .streak-day {
+    @apply w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all duration-300;
+  }
+
+  .streak-day.active {
+    @apply bg-accent-green text-surface-dark;
+    box-shadow: 0 0 14px rgba(0,232,122,0.5);
+  }
+
+  .streak-day.inactive {
+    @apply bg-surface-card text-white/30;
+  }
+
+  /* Orb */
+  .orb {
+    @apply absolute rounded-full blur-3xl pointer-events-none;
+  }
+
+  /* Calendar add button */
+  .btn-calendar {
+    @apply flex items-center justify-center gap-2 w-full py-3 rounded-2xl
+           border-2 border-dashed font-semibold text-sm transition-all duration-200 active:scale-95;
+    border-color: rgba(78,205,196,0.4);
+    color: #4ECDC4;
+  }
+
+  .btn-calendar:hover {
+    background: rgba(78,205,196,0.1);
+    border-color: rgba(78,205,196,0.7);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #C8FF00, #FF6B9D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFE66D, #C8FF00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #00E87A, #4ECDC4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .safe-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Desktop centering outer shell */
+#root {
+  min-height: 100vh;
+  background: #0D0D0D;
+  display: flex;
+  justify-content: center;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  position: relative;
+  background: #0D0D0D;
+}
